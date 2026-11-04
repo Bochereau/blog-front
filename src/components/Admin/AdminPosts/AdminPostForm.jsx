@@ -77,10 +77,39 @@ const defaultForm = {
     }],
 };
 
+// Identifiant local de chaque paragraphe : garde chaque éditeur attaché à son
+// paragraphe quand on les réordonne. Retiré avant l'enregistrement.
+let paragraphKeySeed = 0;
+const withParagraphKey = (paragraph) => ({
+    ...paragraph,
+    _key: paragraph._key || `p${++paragraphKeySeed}`
+});
+
+const createParagraph = () => withParagraphKey({
+    text: "",
+    images: [],
+    generalCaption: "",
+    imagePosition: "bottom",
+    interactive: false,
+    interactiveStory: null
+});
+
+const stripParagraphKeys = (body) => body.map(section => ({
+    ...section,
+    paragraphs: section.paragraphs.map(({ _key, ...paragraph }) => paragraph)
+}));
+
 // Fonction utilitaire pour normaliser le corps de l'article (migration ancien format -> nouveau format)
 const normalizeBody = (body) => {
-    if (!body || !Array.isArray(body)) return defaultForm.body;
-    
+    const sections = !body || !Array.isArray(body) ? defaultForm.body : convertBody(body);
+
+    return sections.map(section => ({
+        ...section,
+        paragraphs: section.paragraphs.map(withParagraphKey)
+    }));
+};
+
+const convertBody = (body) => {
     return body.map(section => {
         // Si la section a déjà des paragraphes (nouvelle structure)
         if (section.paragraphs && Array.isArray(section.paragraphs)) {
@@ -117,7 +146,7 @@ const normalizeBody = (body) => {
 
 // Fonction pour traiter les données initiales
 const processInitialData = (data) => {
-    if (!data) return defaultForm;
+    if (!data) return { ...defaultForm, body: normalizeBody(null) };
     
     const themeIds = data.themes?.map((t) => (typeof t === "object" ? t._id : t)) || [];
     
@@ -351,14 +380,7 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
             ...prev,
             body: [...prev.body, {
                 subtitle: "",
-                paragraphs: [{
-                    text: "",
-                    images: [],
-                    generalCaption: "",
-                    imagePosition: "bottom",
-                    interactive: false,
-                    interactiveStory: null
-                }]
+                paragraphs: [createParagraph()]
             }]
         }));
     };
@@ -375,14 +397,10 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
 
     const addParagraph = (sectionIndex) => {
         const updatedBody = [...form.body];
-        updatedBody[sectionIndex].paragraphs.push({
-            text: "",
-            images: [],
-            generalCaption: "",
-            imagePosition: "bottom",
-            interactive: false,
-            interactiveStory: null
-        });
+        updatedBody[sectionIndex] = {
+            ...updatedBody[sectionIndex],
+            paragraphs: [...updatedBody[sectionIndex].paragraphs, createParagraph()]
+        };
         setForm({ ...form, body: updatedBody });
     };
 
@@ -392,6 +410,35 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
             updatedBody[sectionIndex].paragraphs.splice(paragraphIndex, 1);
             setForm({ ...form, body: updatedBody });
         }
+    };
+
+    // Échange un paragraphe avec son voisin (direction -1 : vers le haut, +1 : vers le bas)
+    const moveParagraph = (sectionIndex, paragraphIndex, direction) => {
+        const targetIndex = paragraphIndex + direction;
+        const paragraphs = form.body[sectionIndex].paragraphs;
+        if (targetIndex < 0 || targetIndex >= paragraphs.length) return;
+
+        setForm(prev => ({
+            ...prev,
+            body: prev.body.map((section, sIdx) => {
+                if (sIdx !== sectionIndex) return section;
+                const reordered = [...section.paragraphs];
+                [reordered[paragraphIndex], reordered[targetIndex]] = [reordered[targetIndex], reordered[paragraphIndex]];
+                return { ...section, paragraphs: reordered };
+            })
+        }));
+
+        // Les erreurs sont indexées par position : elles suivent leur paragraphe
+        const fromKey = `body_${sectionIndex}_para_${paragraphIndex}`;
+        const toKey = `body_${sectionIndex}_para_${targetIndex}`;
+        setErrors(prev => {
+            const next = { ...prev };
+            delete next[fromKey];
+            delete next[toKey];
+            if (prev[fromKey]) next[toKey] = prev[fromKey];
+            if (prev[toKey]) next[fromKey] = prev[toKey];
+            return next;
+        });
     };
 
     const toggleParagraphInteractive = (sectionIndex, paragraphIndex, checked) => {
@@ -448,6 +495,7 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
 
         onSubmit({
             ...form,
+            body: stripParagraphKeys(form.body),
             mainImageSmall: small,
             mainImageMedium: medium,
             mainImageLarge: large,
@@ -593,7 +641,7 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
 
                             <div className="form-section-paragraphs">
                                 {section.paragraphs.map((paragraph, pIndex) => (
-                                    <div key={pIndex} className={`paragraph-container ${errors[`body_${index}_para_${pIndex}`] ? "error-section" : ""}`}>
+                                    <div key={paragraph._key || pIndex} className={`paragraph-container ${errors[`body_${index}_para_${pIndex}`] ? "error-section" : ""}`}>
                                         <div className="paragraph-header">
                                             <div className="paragraph-header-title">
                                                 <span className="paragraph-number">Paragraphe {pIndex + 1}</span>
@@ -612,13 +660,34 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
                                                 </div>
                                             )}
                                             {section.paragraphs.length > 1 && (
-                                                <button
-                                                    type="button"
-                                                    className="remove-paragraph-btn"
-                                                    onClick={() => removeParagraph(index, pIndex)}
-                                                >
-                                                    🗑️
-                                                </button>
+                                                <div className="paragraph-actions">
+                                                    <button
+                                                        type="button"
+                                                        className="move-paragraph-btn"
+                                                        onClick={() => moveParagraph(index, pIndex, -1)}
+                                                        disabled={pIndex === 0}
+                                                        title="Monter le paragraphe"
+                                                    >
+                                                        ↑
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="move-paragraph-btn"
+                                                        onClick={() => moveParagraph(index, pIndex, 1)}
+                                                        disabled={pIndex === section.paragraphs.length - 1}
+                                                        title="Descendre le paragraphe"
+                                                    >
+                                                        ↓
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        className="remove-paragraph-btn"
+                                                        onClick={() => removeParagraph(index, pIndex)}
+                                                        title="Supprimer le paragraphe"
+                                                    >
+                                                        🗑️
+                                                    </button>
+                                                </div>
                                             )}
                                         </div>
 

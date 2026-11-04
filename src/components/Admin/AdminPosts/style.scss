@@ -476,6 +476,36 @@
     }
   }
 
+  .paragraph-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .move-paragraph-btn {
+    background: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    min-width: 2rem;
+    padding: 5px;
+    border-radius: 4px;
+    color: vars.$paragraph-header;
+    transition: all 0.2s;
+
+    &:hover:not(:disabled) {
+      background-color: #e3f2fd;
+    }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: default;
+    }
+  }
+
   .remove-paragraph-btn {
     background: white;
     border: none;
