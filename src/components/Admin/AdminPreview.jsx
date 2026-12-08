@@ -121,8 +121,10 @@ const ArticlePreview = ({form, togglePreview }) => {
                     author={form.author || "Auteur"}
                     introduction={form.introduction || "Votre introduction apparaîtra ici."}
                     context={form.context}
+                    contextTitle={form.contextTitle}
                     body={adaptedBody}
                     firstContact={form.firstContact}
+                    firstContactTitle={form.firstContactTitle}
                     conclusion={form.conclusion || "Votre conclusion apparaîtra ici."}
                     themes={postThemes}
                 />

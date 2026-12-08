@@ -106,3 +106,7 @@ export function buildCommentTree(comments) {
 
     return roots;
 }
+// Titres par défaut des parties « contexte » et « premier contact » d'un article,
+// utilisés quand aucun titre personnalisé n'est saisi dans l'admin.
+export const DEFAULT_CONTEXT_TITLE = "Un peu de contexte";
+export const DEFAULT_FIRST_CONTACT_TITLE = "Premier contact";

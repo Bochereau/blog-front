@@ -586,6 +586,10 @@
   &-title {
     padding: 0 0 vars.$gutter 0;
   }
+
+  &-title-input {
+    margin: 0 0 vars.$gutter 0;
+  }
   
   &-header {
     display: flex;

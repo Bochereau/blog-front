@@ -7,7 +7,7 @@ import 'react-quill/dist/quill.snow.css';
 import ArticlePreview from "../AdminPreview";
 import InteractiveStory from "../../InteractiveStory";
 import { getStoryIssues } from "../../InteractiveStory/storyChecks";
-import { buildCloudinaryVariant } from "../../../utils";
+import { buildCloudinaryVariant, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../../utils";
 import "../style.scss";
 import "./style.scss";
 
@@ -54,7 +54,9 @@ const defaultForm = {
     subtitle: "",
     introduction: "",
     context: "",
+    contextTitle: "",
     firstContact: "",
+    firstContactTitle: "",
     conclusion: "",
     readingTime: "",
     mainImage: "",
@@ -604,6 +606,13 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
 
                 <div className="form-group post-context">
                     <h3 className="form-group-title">🌍 Contexte</h3>
+                    <input
+                        name="contextTitle"
+                        className="form-group-title-input"
+                        placeholder={`Titre de la partie (par défaut : « ${DEFAULT_CONTEXT_TITLE} »)`}
+                        value={form.contextTitle || ""}
+                        onChange={handleChange}
+                    />
                     <ReactQuill
                         value={form.context || ""}
                         onChange={(value) => setForm((prev) => ({ ...prev, context: value }))}
@@ -824,6 +833,13 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
 
                 <div className="form-group post-contact">
                     <h3 className="form-group-title">📞 Premier contact</h3>
+                    <input
+                        name="firstContactTitle"
+                        className="form-group-title-input"
+                        placeholder={`Titre de la partie (par défaut : « ${DEFAULT_FIRST_CONTACT_TITLE} »)`}
+                        value={form.firstContactTitle || ""}
+                        onChange={handleChange}
+                    />
                     <ReactQuill
                         value={form.firstContact || ""}
                         onChange={(value) => setForm((prev) => ({ ...prev, firstContact: value }))}

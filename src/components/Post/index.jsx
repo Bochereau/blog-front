@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import parse, { domToReact } from 'html-react-parser';
 import classNames from "classnames";
 
-import { reverseDate } from "../../utils";
+import { reverseDate, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../utils";
 import enluminureCorner from "../../assets/image/enluminure_corner.png";
 import './style.scss';
 
@@ -19,8 +19,10 @@ const Post = ({
   author,
   introduction,
   context,
+  contextTitle,
   body,
   firstContact,
+  firstContactTitle,
   conclusion,
   themes
 }) => {
@@ -231,7 +233,7 @@ const Post = ({
         {context ? (
           <div className="post-content-context">
             <div className="post-content-context-title">
-              <p className="post-content-context-title-text">Un peu de contexte</p>
+              <p className="post-content-context-title-text">{contextTitle?.trim() || DEFAULT_CONTEXT_TITLE}</p>
               <span className="post-content-context-title-triangle"></span>
             </div>
             <div className="post-content-context-text" style={{ whiteSpace: 'pre-line' }}>{parse(context, parseOptions)}</div>
@@ -332,7 +334,7 @@ const Post = ({
         {firstContact ? (
           <div className="post-content-contact">
             <div className="post-content-contact-title">
-              <p className="post-content-contact-title-text">Premier contact</p>
+              <p className="post-content-contact-title-text">{firstContactTitle?.trim() || DEFAULT_FIRST_CONTACT_TITLE}</p>
               <span className="post-content-contact-title-triangle"></span>
             </div>
             <div className="post-content-contact-text" style={{ whiteSpace: 'pre-line' }}>{parse(firstContact, parseOptions)}</div>
