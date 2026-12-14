@@ -76,9 +76,7 @@ const List = () => {
             ))}
           </div>
         </div>
-
       </div>
-
 
       <div className="list-results">
         {filteredPosts.length === 0 && (

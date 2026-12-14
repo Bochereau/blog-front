@@ -4,16 +4,8 @@
 .list {
   text-align: center;
   color: vars.$background-secondary;
-  width: 75%;
+  max-width: 1400px;
   margin: 0 auto;
-
-  @media (max-width: 769px) {
-    width: 90%;
-  }
-
-  @media (max-width: 426px) {
-    width: 95%;
-  }
 
   &-title {
     font-size: vars.$gutter * 2;
@@ -36,9 +28,21 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    flex-wrap: wrap;    
-    margin: vars.$gutter auto;
+    flex-wrap: wrap;
+    padding: vars.$gutter*2 vars.$gutter*2 0;
     gap: 15px;
+
+    @media(max-width: 426px) {
+      padding: vars.$gutter vars.$gutter*0.5;
+    }
+  }
+
+  &-results{
+    padding: vars.$gutter vars.$gutter*2;
+
+    @media(max-width: 426px) {
+      padding: vars.$gutter vars.$gutter*0.5;
+    }
   }
 
   &-search {
@@ -90,12 +94,11 @@
     }
     
     &-tag {
-      margin: vars.$gutter 0;
+      margin: vars.$gutter 0 0;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
       gap: vars.$gutter * 0.5;
-      
+
       &-item{
         border: none;
         border-radius: 8px;
