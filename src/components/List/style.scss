@@ -26,11 +26,14 @@
 
   &-filters{
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
-    flex-wrap: wrap;
     padding: vars.$gutter*2 vars.$gutter*2 0;
     gap: 15px;
+
+    @media (max-width: 769px) {
+      flex-direction: column;
+    }
 
     @media(max-width: 426px) {
       padding: vars.$gutter vars.$gutter*0.5;
@@ -47,16 +50,16 @@
 
   &-search {
     position: relative;
-    display: flex;
+    display: flex;    @media (max-width: 769px) {
+      width: 100%;
+    }
     align-items: center;
     justify-content: space-between;
     background-color: vars.$surface;
     border-radius: 8px;
     padding: vars.$gutter*0.5 vars.$gutter;
 
-    @media (max-width: 769px) {
-      width: 100%;
-    }
+
   
     input {
       flex: 1;
@@ -88,38 +91,32 @@
 
   &-themes {
     display: flex;
-    align-items: flex-start;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: vars.$gutter * 0.5;
+    align-items: center;
 
     &-title{
       font-weight: bold;
     }
-    
-    &-tag {
-      margin: vars.$gutter 0 0;
+
+    &-item{
+      border: none;
+      border-radius: 8px;
+      padding: 0.4rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.3s;
+      color: white;
       display: flex;
-      flex-wrap: wrap;
-      gap: vars.$gutter * 0.5;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0px 0px 2px black;
 
-      &-item{
-        border: none;
-        border-radius: 8px;
-        padding: 0.4rem 1rem;
-        font-size: 0.9rem;
-        cursor: pointer;
-        transition: 0.3s;
-        color: white;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        text-shadow: 0px 0px 2px black;
-
-        &:hover {
-          transform: translateY(-2px);
-        }
+      &:hover {
+        transform: translateY(-2px);
       }
-
     }
+
   }
 
   &-post {

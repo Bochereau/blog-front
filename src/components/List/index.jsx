@@ -60,21 +60,19 @@ const List = () => {
 
         <div className="list-themes">
           <p className="list-themes-title">Filtrer par thème : </p>
-          <div className="list-themes-tag">
-            {themes.map((theme) => (
-              <button
-                key={theme._id}
-                className={"list-themes-tag-item"}
-                style={{ backgroundColor: theme.color }}
-                onClick={() => toggleTheme(theme._id)}
-              >
-                {selectedThemes.includes(theme._id) && (
-                  <Check size={15} color={"white"} />
-                )}
-                {theme.name}
-              </button>
-            ))}
-          </div>
+          {themes.map((theme) => (
+            <button
+              key={theme._id}
+              className={"list-themes-item"}
+              style={{ backgroundColor: theme.color }}
+              onClick={() => toggleTheme(theme._id)}
+            >
+              {selectedThemes.includes(theme._id) && (
+                <Check size={15} color={"white"} />
+              )}
+              {theme.name}
+            </button>
+          ))}
         </div>
       </div>
 
