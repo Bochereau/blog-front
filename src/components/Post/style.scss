@@ -689,11 +689,11 @@
 
 .reading-progress-container {
   position: sticky;
-  top: 70px;
+  top: vars.$menu-height;
 
-  // Hauteur du menu compact : barre logo (57px) + grille de liens (~44px)
+  // Hauteur du menu compact : barre logo + grille de liens
   @media (max-width: 640px) {
-    top: 101px;
+    top: vars.$menu-height-compact;
   }
   left: 0;
   height: 5px;

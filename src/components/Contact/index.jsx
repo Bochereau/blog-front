@@ -3,6 +3,7 @@ import { useDispatch } from "react-redux";
 import classNames from 'classnames';
 import { sendMessage } from "../../actions";
 
+import Scene from './Scene';
 import './style.scss';
 
 const Contact = () => {
@@ -61,93 +62,73 @@ const Contact = () => {
         }));
     };
 
+    const ready = formData.pseudo !== '' && formData.email !== '' && formData.message !== '';
+
+    const fields = [
+        { id: 'field-name', name: 'pseudo', label: 'Nom', type: 'text' },
+        { id: 'field-email', name: 'email', label: 'Email', type: 'email' },
+    ];
+
     return (
         <section
             className="contact"
             style={availableHeight ? { minHeight: availableHeight } : undefined}
         >
-            <div className="contact__background" aria-hidden="true">
-                <span className="contact__grid" />
-                <span className="contact__scanlines" />
-            </div>
+            <Scene />
 
-            <div className="contact__core">
-                <p className="contact__eyebrow">Contact</p>
-                <h2 className="contact__heading">Fréquence 140.85 · Canal sécurisé</h2>
+            <div className="contact__panel">
+                <h2 className="contact__heading">Contact</h2>
                 <p className="contact__description">
-                    Pas besoin d’une mission FOXHOUND pour me joindre. Dépose ton briefing et je reviens vers toi dès que le signal est clair.
+                    Une question, une remarque, n’hésitez pas à me laisser un message et je vous
+                    répondrai au plus vite.
                 </p>
 
-                <form
-                    className={classNames("contact-form")}
-                    onSubmit={handleSubmit}
-                >
-                    <ul>
-                        <li className="contact-form-item">
-                            <label
-                                className="contact-form-item-label"
-                                htmlFor="field-name"
-                            >
-                                Nom
-                            </label>
+                <form className="contact-form" onSubmit={handleSubmit}>
+                    {fields.map(({ id, name, label, type }) => (
+                        <div
+                            key={name}
+                            className={classNames("contact-form__field", { "is-filled": formData[name] !== '' })}
+                        >
                             <input
-                                id="field-name"
-                                type="text"
-                                name="pseudo"
+                                id={id}
+                                type={type}
+                                name={name}
                                 maxLength="50"
-                                className={classNames("contact-form-item-input", {
-                                    "ok": formData.pseudo !== ''
-                                })}
-                                value={formData.pseudo}
+                                placeholder=" "
+                                className="contact-form__input"
+                                value={formData[name]}
                                 onChange={handleChange}
                             />
-                        </li>
-                        <li className="contact-form-item">
-                            <label
-                                className="contact-form-item-label"
-                                htmlFor="field-email"
-                            >
-                                Email
-                            </label>
-                            <input
-                                id="field-email"
-                                type="email"
-                                name="email"
-                                maxLength="50"
-                                className={classNames("contact-form-item-input", {
-                                    "ok": formData.email !== ''
-                                })}
-                                value={formData.email}
-                                onChange={handleChange}
-                            />
-                        </li>
-                        <li className="contact-form-item">
-                            <label
-                                className="contact-form-item-label"
-                                htmlFor="field-message"
-                            >
-                                Message
-                            </label>
-                            <textarea
-                                id="field-message"
-                                name="message"
-                                rows="6"
-                                className={classNames("contact-form-item-textarea", {
-                                    "ok": formData.message !== ''
-                                })}
-                                value={formData.message}
-                                onChange={handleChange}
-                            />
-                        </li>
-                    </ul>
-                    <input
-                        type="submit"
-                        value="Envoyer"
-                        className={classNames("contact-form-submit", {
-                            "off": formData.pseudo === '' || formData.email === '' || formData.message === '',
-                            "on": formData.pseudo !== '' && formData.email !== '' && formData.message !== '',
+                            <label className="contact-form__label" htmlFor={id}>{label}</label>
+                        </div>
+                    ))}
+                    <div
+                        className={classNames("contact-form__field contact-form__field--message", {
+                            "is-filled": formData.message !== ''
                         })}
-                    />
+                    >
+                        <textarea
+                            id="field-message"
+                            name="message"
+                            rows="5"
+                            placeholder=" "
+                            className="contact-form__input contact-form__textarea"
+                            value={formData.message}
+                            onChange={handleChange}
+                        />
+                        <label className="contact-form__label" htmlFor="field-message">Message</label>
+                    </div>
+
+                    <button
+                        type="submit"
+                        className="contact-form__submit"
+                        disabled={!ready}
+                    >
+                        <span>Envoyer</span>
+                        <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
+                            <path d="M0 6h21M16 1l5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+                        </svg>
+                    </button>
                 </form>
             </div>
         </section>

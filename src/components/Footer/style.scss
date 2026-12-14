@@ -3,16 +3,23 @@
 
 .footer{
     flex-shrink: 0;
-    border-top: 2px solid vars.$background-primary;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
     background-color: vars.$block;
     color: white;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 100px;
+    // Hauteur fixe : la page Contact s'en sert pour remplir l'écran (voir Contact/style.scss)
+    height: vars.$footer-height;
     font-family: 'Orbitron', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
     &-info{
         margin-left: vars.$gutter*2;
+
+        @media (max-width: 640px) {
+            margin-left: vars.$gutter;
+        }
     }
     &-up{
         margin: vars.$gutter vars.$gutter*2;

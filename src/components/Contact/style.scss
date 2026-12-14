@@ -1,349 +1,339 @@
 @use '../../styles/vars';
-@use 'sass:color';
 
-$codec-bg-base: #010503;
-$codec-bg-mid: #03130d;
-$codec-grid-color: rgba(130, 255, 193, 0.15);
-$codec-glow: #7dffce;
-$codec-highlight: #e2fff1;
-$codec-amber: #ffd977;
-$codec-shadow: rgba(0, 0, 0, 0.65);
+// Page Contact : forêt dans la brume, en silhouettes (ambiance Limbo / Inside).
+// Mode clair : brume pâle et silhouettes noires. Mode sombre : pénombre.
 
 .contact{
+    // ---- Palette de la scène (mode clair) ----
+    --scene-sky: #8f8f8b;
+    --scene-glow: #ecece7;
+    --scene-far: rgba(20, 20, 20, 0.2);
+    --scene-mid: rgba(8, 8, 8, 0.55);
+    --scene-near: #040404;
+    --scene-fog: rgba(245, 245, 240, 0.6);
+    --scene-vignette: rgba(0, 0, 0, 0.6);
+    --scene-grain: 0.12;
+    --scene-text: #070707;
+    --scene-text-soft: rgba(7, 7, 7, 0.66);
+    --scene-line: rgba(7, 7, 7, 0.32);
+    --scene-panel: rgba(236, 236, 231, 0.6);
+    --scene-panel-edge: rgba(0, 0, 0, 0.18);
+
     position: relative;
-    background: radial-gradient(circle at 50% 0%, rgba(19, 94, 68, 0.18), rgba(0,0,0,0) 55%), $codec-bg-base;
-    color: vars.$light;
+    isolation: isolate;
+    overflow: hidden;
+    // Remplit l'écran entre le menu et le pied de page. Au-delà de 1024px, la hauteur exacte
+    // est mesurée en JS (--contact-available-height) ; sinon on la déduit des hauteurs connues.
+    min-height: var(--contact-available-height, calc(100svh - #{vars.$menu-height + vars.$footer-height}));
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
-    isolation: isolate;
-    letter-spacing: 0.02em;
+    padding: vars.$gutter*4 vars.$gutter;
+    color: var(--scene-text);
+    background:
+        radial-gradient(ellipse 60% 55% at 50% 35%, var(--scene-glow), transparent 75%),
+        linear-gradient(180deg, var(--scene-sky), var(--scene-glow) 70%, var(--scene-sky));
 
-    &::before{
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-            radial-gradient(circle at 10% 10%, rgba(18, 80, 55, 0.25), transparent 45%),
-            radial-gradient(circle at 85% 20%, rgba(10, 60, 42, 0.2), transparent 55%);
-        opacity: 0.6;
-        pointer-events: none;
+    [data-theme='dark'] &{
+        --scene-sky: #030303;
+        --scene-glow: #3a3c3c;
+        --scene-far: rgba(0, 0, 0, 0.42);
+        --scene-mid: rgba(0, 0, 0, 0.72);
+        --scene-near: #000000;
+        --scene-fog: rgba(150, 156, 156, 0.14);
+        --scene-vignette: rgba(0, 0, 0, 0.9);
+        --scene-grain: 0.16;
+        --scene-text: #ecece9;
+        --scene-text-soft: rgba(236, 236, 233, 0.66);
+        --scene-line: rgba(236, 236, 233, 0.3);
+        --scene-panel: rgba(6, 6, 6, 0.55);
+        --scene-panel-edge: rgba(255, 255, 255, 0.12);
     }
 
+    @media (max-width: 640px){
+        min-height: calc(100svh - #{vars.$menu-height-compact + vars.$footer-height});
+        padding: vars.$gutter*2.5 vars.$gutter*0.75;
+    }
+}
+
+// ================= Décor =================
+
+.contact-scene{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    // Vignettage
     &::after{
         content: '';
         position: absolute;
-        inset: -100%;
+        inset: 0;
+        background: radial-gradient(ellipse 85% 75% at 50% 50%, transparent 45%, var(--scene-vignette) 100%);
+    }
+
+    &__layer{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        &--far{
+            color: var(--scene-far);
+            filter: blur(3px);
+        }
+
+        &--mid{
+            color: var(--scene-mid);
+            filter: blur(0.8px);
+        }
+
+        &--near{
+            color: var(--scene-near);
+        }
+    }
+
+    // Nappes de brume qui dérivent lentement
+    &__fog{
+        position: absolute;
+        left: -50%;
+        width: 200%;
         background:
-            repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 5px),
-            repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 4px);
-        opacity: 0.15;
-        mix-blend-mode: screen;
-        pointer-events: none;
+            radial-gradient(ellipse 18% 60% at 20% 60%, var(--scene-fog), transparent 70%),
+            radial-gradient(ellipse 22% 50% at 55% 50%, var(--scene-fog), transparent 70%),
+            radial-gradient(ellipse 16% 55% at 85% 65%, var(--scene-fog), transparent 70%);
+        animation: contact-drift 70s linear infinite alternate;
+
+        &--back{
+            top: 25%;
+            height: 55%;
+            opacity: 0.8;
+        }
+
+        &--mid{
+            top: 45%;
+            height: 45%;
+            animation-duration: 55s;
+            animation-direction: alternate-reverse;
+        }
+
+        &--front{
+            bottom: -10%;
+            height: 35%;
+            opacity: 0.7;
+            animation-duration: 40s;
+        }
+    }
+
+    &__grain{
+        position: absolute;
+        inset: 0;
+        background-image: vars.$grain;
+        background-size: 180px 180px;
+        opacity: var(--scene-grain);
+        mix-blend-mode: overlay;
     }
 }
 
-@media (min-width: 1025px){
-    .contact{
-        min-height: var(--contact-available-height, 80vh);
-    }
-}
+// ================= Panneau =================
 
-.contact__background{
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-    z-index: 0;
-}
-
-.contact__grid{
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(transparent 95%, rgba($codec-grid-color, 0.5) 100%) center/100% 40px repeat,
-        linear-gradient(90deg, transparent 95%, rgba($codec-grid-color, 0.5) 100%) center/40px 100% repeat;
-    opacity: 0.25;
-}
-
-.contact__scanlines{
-    position: absolute;
-    inset: 0;
-    background: repeating-linear-gradient(180deg, rgba(0,0,0,0) 0 2px, rgba(0,0,0,0.35) 2px 4px);
-    mix-blend-mode: multiply;
-    opacity: 0.4;
-}
-
-.contact__core{
+.contact__panel{
     position: relative;
-    z-index: 1;
-    width: min(960px, 100%);
-    padding: clamp(vars.$gutter*1.25, 3vw, vars.$gutter*3);
-    background: rgba(6, 32, 26, 0.95);
-    border: 1px solid rgba($codec-glow, 0.35);
-    box-shadow:
-        0 30px 80px rgba(0,0,0,0.75),
-        0 0 60px rgba($codec-glow, 0.15);
-    backdrop-filter: blur(6px);
-    text-align: center;
+    width: min(100%, 520px);
+    padding: vars.$gutter*2.5 vars.$gutter*2.5 vars.$gutter*2;
+    background: var(--scene-panel);
+    border: 1px solid var(--scene-panel-edge);
+    backdrop-filter: blur(6px) grayscale(1);
+    -webkit-backdrop-filter: blur(6px) grayscale(1);
 
-    &::before{
+    // Coins façon viseur
+    &::before,
+    &::after{
         content: '';
         position: absolute;
-        inset: 12px;
-        border-radius: inherit;
-        border: 1px solid rgba($codec-grid-color, 0.4);
-        opacity: 0.6;
-        pointer-events: none;
+        width: 18px;
+        height: 18px;
+        border: 2px solid var(--scene-text);
     }
-}
+    &::before{
+        top: -1px;
+        left: -1px;
+        border-right: none;
+        border-bottom: none;
+    }
+    &::after{
+        right: -1px;
+        bottom: -1px;
+        border-left: none;
+        border-top: none;
+    }
 
-.contact__eyebrow{
-    margin: 0 0 vars.$gutter*0.5;
-    font-size: vars.$gutter*0.85;
-    letter-spacing: 0.45em;
-    text-transform: uppercase;
-    color: rgba($codec-highlight, 0.8);
-    line-height: 1.5;
+    @media (max-width: 640px){
+        padding: vars.$gutter*1.75 vars.$gutter*1.25 vars.$gutter*1.5;
+    }
 }
 
 .contact__heading{
-    margin: 0 0 vars.$gutter*0.5;
-    font-size: clamp(1.6rem, 3vw, 2.3rem);
-    font-weight: 700;
+    margin: 0 0 vars.$gutter;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    font-weight: bold;
+    line-height: 1.15;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
 }
 
 .contact__description{
-    margin: 0 0 vars.$gutter;
-    font-size: 0.95rem;
+    font-size: 1rem;
     line-height: 1.6;
-    color: rgba($codec-highlight, 0.8);
+    color: var(--scene-text-soft);
 }
+
+// ================= Formulaire =================
 
 .contact-form{
-    width: 100%;
     display: flex;
     flex-direction: column;
-    gap: vars.$gutter*1.2;
+    gap: vars.$gutter*1.4;
+    margin-top: vars.$gutter*2;
 
-    ul{
-        list-style: none;
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: vars.$gutter;
-        padding: 0;
-        margin: 0;
+    &__field{
+        position: relative;
+    }
 
-        li:last-child{
-            grid-column: 1 / -1;
+    &__input{
+        display: block;
+        width: 100%;
+        padding: vars.$gutter*1.1 0 vars.$gutter*0.5;
+        border: none;
+        border-bottom: 1px solid var(--scene-line);
+        border-radius: 0;
+        background: transparent;
+        color: var(--scene-text);
+        font-family: inherit;
+        font-size: 1.05rem;
+        outline: none;
+        transition: border-color 200ms ease, box-shadow 200ms ease;
+
+        &:focus{
+            border-bottom-color: var(--scene-text);
+            box-shadow: 0 1px 0 0 var(--scene-text);
         }
     }
-}
 
-@media (min-width: 1025px){
-    .contact-form ul{
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        column-gap: vars.$gutter*1.5;
+    &__textarea{
+        resize: vertical;
+        min-height: 120px;
+        padding: vars.$gutter*1.1 vars.$gutter*0.75 vars.$gutter*0.6;
+        border: 1px solid var(--scene-line);
+        line-height: 1.5;
+
+        &:focus{
+            border-color: var(--scene-text);
+            box-shadow: inset 0 0 0 1px var(--scene-text);
+        }
     }
 
-    .contact-form-item:nth-child(1){ grid-column: span 1; }
-    .contact-form-item:nth-child(2){ grid-column: span 2; }
-    .contact-form-item:nth-child(3){ grid-column: 1 / -1; }
-}
-
-.contact-form-item{
-    display: flex;
-    flex-direction: column;
-    gap: vars.$gutter*0.35;
-    padding: vars.$gutter*0.75 vars.$gutter;
-    border-radius: 16px;
-    background: rgba(2, 16, 12, 0.85);
-    border: 1px solid rgba($codec-glow, 0.35);
-    box-shadow:
-        inset 0 0 0 1px rgba(255,255,255,0.04),
-        0 12px 28px rgba(0,0,0,0.45);
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
-
-    &:focus-within{
-        border-color: rgba($codec-glow, 0.8);
-        box-shadow:
-            inset 0 0 12px rgba($codec-glow,0.25),
-            0 18px 32px rgba(0,0,0,0.55);
-        transform: translateY(-2px);
-    }
-}
-
-.contact-form-item-label{
-    font-size: vars.$gutter*0.95;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    font-weight: 600;
-    color: rgba($codec-highlight, 0.9);
-}
-
-.contact-form-item-input,
-.contact-form-item-textarea{
-    width: 100%;
-    padding: vars.$gutter*0.65 vars.$gutter;
-    border-radius: 12px;
-    border: 1px solid rgba($codec-glow, 0.35);
-    background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.75));
-    color: $codec-highlight;
-    font-size: 1.3rem;
-    font-family: 'VT323', 'Share Tech Mono', monospace;
-    letter-spacing: 0.07em;
-    outline: none;
-    caret-color: $codec-glow;
-    box-shadow:
-        inset 0 0 18px rgba(0,0,0,0.65),
-        0 0 14px rgba($codec-glow,0.15);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    min-height: 56px;
-
-    &::placeholder{
-        color: rgba($codec-highlight, 0.5);
+    // Libellé flottant : dans le champ au repos, remonte au focus ou une fois rempli
+    &__label{
+        position: absolute;
+        left: 0;
+        top: vars.$gutter*1.1;
+        font-family: 'Rationale', sans-serif;
+        font-size: 1.05rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--scene-text-soft);
+        pointer-events: none;
+        transform-origin: left top;
+        transition: transform 200ms ease, color 200ms ease;
     }
 
-    &:focus{
-        border-color: $codec-glow;
-        box-shadow:
-            inset 0 0 18px rgba($codec-glow, 0.25),
-            0 0 18px rgba($codec-glow, 0.25);
+    &__field--message &__label{
+        left: vars.$gutter*0.75;
     }
 
-    &.ok{
-        border-color: rgba($codec-glow, 0.85);
-        box-shadow:
-            inset 0 0 18px rgba($codec-glow, 0.3),
-            0 0 16px rgba($codec-glow, 0.25);
-    }
-}
-
-.contact-form-item-textarea{
-    min-height: 170px;
-    max-height: 320px;
-    resize: vertical;
-    text-transform: none;
-}
-
-.contact-form-submit{
-    margin: vars.$gutter auto 0;
-    padding: vars.$gutter*0.85 vars.$gutter*2.6;
-    border-radius: 999px;
-    border: 1px solid rgba($codec-glow, 0.45);
-    font-size: vars.$gutter*1.05;
-    font-weight: 700;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: $codec-bg-base;
-    background: linear-gradient(120deg, $codec-glow, color.mix($codec-glow, vars.$light, 60%));
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    width: min(360px, 100%);
-    box-shadow:
-        0 12px 32px rgba($codec-glow, 0.35),
-        0 0 26px rgba($codec-glow, 0.4);
-
-    &:hover{
-        transform: translateY(-2px);
-        filter: brightness(1.05);
+    &__input:focus + &__label,
+    &__input:not(:placeholder-shown) + &__label{
+        transform: translateY(-1.1rem) scale(0.72);
+        color: var(--scene-text);
     }
 
-    &::after{
+    // Petit repère une fois le champ rempli
+    &__field.is-filled::after{
         content: '';
         position: absolute;
-        inset: 0;
-        background: linear-gradient(105deg, transparent 0%, rgba(vars.$light,0.35) 45%, transparent 80%);
-        opacity: 0;
-        transition: opacity 0.2s ease;
+        right: 0;
+        top: vars.$gutter*1.4;
+        width: 6px;
+        height: 6px;
+        background: var(--scene-text);
+    }
+    &__field--message.is-filled::after{
+        right: vars.$gutter*0.6;
+        top: vars.$gutter*0.6;
     }
 
-    &:hover::after{
-        opacity: 1;
-    }
+    &__submit{
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: vars.$gutter*0.75;
+        margin-top: vars.$gutter*0.4;
+        padding: vars.$gutter*0.8 vars.$gutter*1.6;
+        border: 1px solid var(--scene-text);
+        background: transparent;
+        color: var(--scene-text);
+        font-family: 'Rationale', sans-serif;
+        font-size: 1.05rem;
+        font-weight: bold;
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: background-color 200ms ease, color 200ms ease, opacity 200ms ease;
 
-    &.off{
-        background: rgba(vars.$grey, 0.35);
-        color: rgba(vars.$light, 0.4);
-        cursor: not-allowed;
-        box-shadow: none;
-        filter: grayscale(0.4);
-    }
-}
+        svg{
+            width: 24px;
+            height: 12px;
+            transition: transform 250ms ease;
+        }
 
-@media (max-width: 1024px){
-    .contact{
-        padding: clamp(vars.$gutter*1.2, 5vh, vars.$gutter*3) clamp(vars.$gutter*0.75, 6vw, vars.$gutter*2.25);
-    }
+        &:hover:not(:disabled),
+        &:focus-visible{
+            background: var(--scene-text);
+            color: var(--scene-glow);
 
-    .contact__core{
-        padding: vars.$gutter*1.75;
-    }
-}
+            svg{
+                transform: translateX(5px);
+            }
+        }
 
-@media (max-width: 640px){
-    .contact{
-        padding: 0;
-    }
+        &:focus-visible{
+            outline: 1px solid var(--scene-text);
+            outline-offset: 3px;
+        }
 
-    .contact__core{
-        padding: vars.$gutter*1.4;
-        border-radius: 0;
-        border: none;
-    }
+        &:disabled{
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
 
-    .contact-form-item{
-        padding: vars.$gutter*0.6 vars.$gutter*0.75;
-    }
-
-    .contact__heading{
-        font-size: clamp(1.4rem, 6vw, 2rem);
-    }
-
-    .contact-form-submit{
-        width: 100%;
-        letter-spacing: 0.12em;
-    }
-}
-
-@media (max-width: 480px){
-    .contact__description{
-        font-size: 0.8rem;
-    }
-
-    .contact__heading{
-        font-size: clamp(1rem, 4vw, 1.3rem);
-    }
-
-    .contact__core{
-        padding: vars.$gutter*1.4;
-        border-radius: 0;
-        border: none;
-        background-color: vars.$background-secondary;
-        border-top: 1px solid vars.$background-primary;
-
-        &::before{
-            display: none;
+        @media (max-width: 640px){
+            align-self: stretch;
+            justify-content: center;
         }
     }
-
-    .contact-form-item-label{
-        font-size: vars.$gutter*0.85;
-    }
-
-    .contact-form-item-input,
-    .contact-form-item-textarea{
-        font-size: 1.1rem;
-        padding: vars.$gutter*0.5 vars.$gutter*0.75;
-    }
 }
 
-@keyframes contact-static{
-    0%{ transform: translate3d(0,0,0); }
-    100%{ transform: translate3d(-10px, 10px, 0); }
+// ================= Animations =================
+
+@keyframes contact-drift{
+    from{ transform: translateX(-6%); }
+    to{ transform: translateX(6%); }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .contact-scene__fog{
+        animation: none;
+    }
 }
