@@ -1,0 +1,74 @@
+// Thème clair / sombre
+// Les composants publics utilisent ces variables CSS via les alias Sass de _vars.scss
+// ($surface, $ink, $block...). Le thème est piloté par l'attribut data-theme posé sur <html>
+// (voir le script inline d'index.html et l'effet de synchronisation dans Blog).
+
+:root {
+    color-scheme: light;
+
+    // Fond de page
+    --page: #f1f1ef;
+    --page-slab: #e4e4e1;
+    --page-vignette: rgba(3, 3, 3, 0.08);
+    --page-grain-opacity: 0.07;
+
+    // Surfaces de contenu (cartes, articles, formulaires)
+    --surface: #ffffff;
+    --surface-2: #f3f3f1;
+    // Contour des cartes : inutile en clair (blanc sur gris), utile en sombre
+    --card-edge: transparent;
+
+    // Texte et traits sur une surface
+    --ink: #030303;
+    --ink-soft: #333333;
+    --muted: #888888;
+    --line: rgba(0, 0, 0, 0.12);
+
+    // Blocs foncés (menu, pied de page, bandeaux de titre)
+    --block: #030303;
+    --on-block: #ffffff;
+
+    // Ombres portées "pleines" (décalées, sans flou)
+    --hard-shadow: #030303;
+}
+
+[data-theme='dark'] {
+    color-scheme: dark;
+
+    --page: #0a0a0b;
+    --page-slab: #121213;
+    --page-vignette: rgba(0, 0, 0, 0.55);
+    --page-grain-opacity: 0.09;
+
+    --surface: #222224;
+    --surface-2: #2c2c2f;
+    --card-edge: rgba(255, 255, 255, 0.14);
+
+    --ink: #ecebe6;
+    --ink-soft: #c9c8c2;
+    --muted: #9a9a9a;
+    --line: rgba(255, 255, 255, 0.14);
+
+    --block: #050505;
+    --on-block: #f5f5f5;
+
+    --hard-shadow: rgba(236, 235, 230, 0.88);
+}
+
+body {
+    background-color: var(--page);
+    color: var(--ink);
+}
+
+// Transition douce lors de la bascule (désactivée si l'utilisateur limite les animations)
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+    transition: background-color 300ms ease, color 300ms ease, border-color 300ms ease,
+        box-shadow 300ms ease !important;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none !important;
+    }
+}

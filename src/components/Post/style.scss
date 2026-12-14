@@ -10,7 +10,7 @@
     }
 
     @media(max-width: 468px) {
-        background-color: vars.$light;
+        background-color: vars.$surface;
     }
 
     &-header {
@@ -31,7 +31,7 @@
         &-title {
             bottom: 0;
             width: 100%;
-            background-color: vars.$background-secondary;
+            background-color: vars.$block;
             padding: vars.$gutter vars.$gutter*2;
             margin-top: -3px;
             font-size: vars.$gutter*3;
@@ -49,7 +49,7 @@
             display: block;
             width: 100%;
             height: vars.$gutter*2;
-            background-color: vars.$background-secondary;
+            background-color: vars.$block;
             clip-path: polygon(0 0, 100% 0, 50% 100%);
             margin-top: -3px;
 
@@ -66,8 +66,8 @@
         font-family: 'Rationale', sans-serif;
         font-weight: bold;
         padding: vars.$gutter*2 0 vars.$gutter;
-        color: vars.$background-secondary;
-        text-shadow: 2px 2px 0px #FFFFFF, 5px 4px 0px rgba(0,0,0,0.15);
+        color: vars.$ink;
+        text-shadow: 2px 2px 0px vars.$surface, 5px 4px 0px rgba(0,0,0,0.15);
 
         @media(max-width: 426px) {
             font-size: vars.$gutter*1.4;
@@ -77,7 +77,7 @@
     &-info {
         text-align: center;
         padding: vars.$gutter;
-        color: #999;
+        color: vars.$muted;
         font-style: oblique;
 
         &-date,
@@ -110,7 +110,7 @@
         margin: 0 auto;
         font-size: vars.$gutter*1.2;
         line-height: 1.5;
-        background-color: vars.$light;
+        background-color: vars.$surface;
 
         @media(max-width: 1025px) {
             width: 85%;
@@ -131,7 +131,7 @@
         }
 
         &-intro {
-            border-top: 5px solid vars.$background-secondary;
+            border-top: 5px solid vars.$ink;
 
             @media(max-width: 426px) {
                 border-top: none;
@@ -139,7 +139,7 @@
         }
 
         &-outro {
-            border-bottom: 5px solid vars.$background-secondary;
+            border-bottom: 5px solid vars.$ink;
 
             @media(max-width: 426px) {
                 border-bottom: none;
@@ -152,7 +152,7 @@
             line-height: 1.8;
             font-family: 'Inter', sans-serif;
             text-align: justify;
-            background: vars.$light;
+            background: vars.$surface;
             padding: vars.$gutter*6 vars.$gutter*4 vars.$gutter*3;
             position: relative;          
             
@@ -160,7 +160,7 @@
             &::first-letter {
                 font-size: 4.5em;
                 font-weight: normal;
-                color: #000000;
+                color: vars.$ink;
                 float: left;
                 line-height: 0.75;
                 margin-top: -35px;
@@ -168,7 +168,7 @@
                     2px 2px 0px rgba(0, 0, 0, 0.2),
                     4px 4px 2px rgba(0, 0, 0, 0.1);
                 font-family: 'Eagle Lake', serif;
-                background-color: rgba(255, 255, 255, 0.9);
+                background-color: vars.$surface;
                 transform: rotate(-2deg);
             }
             
@@ -194,6 +194,11 @@
                 z-index: 2;
                 pointer-events: none;
                 object-fit: contain;
+
+                // Ornements noirs : inversés pour rester visibles en mode sombre
+                [data-theme='dark'] & {
+                    filter: invert(0.92);
+                }
                 
                 @media(max-width: 426px) {
                     display: none;
@@ -300,7 +305,7 @@
         }
 
         &-section {
-            background-color: vars.$light;
+            background-color: vars.$surface;
 
             &-body {
                 overflow: hidden;
@@ -334,7 +339,7 @@
 
             &-text {
                 min-width: 33%;
-                background: vars.$background-secondary;
+                background: vars.$block;
                 color: white;
                 font-weight: 700;
                 font-size: vars.$gutter*2.5;
@@ -368,7 +373,7 @@
                 height: 0;
                 border-style: solid;
                 border-width: 60px 100px 0 0;
-                border-color: black transparent transparent transparent;
+                border-color: vars.$block transparent transparent transparent;
                 position: relative;
                 z-index: 1;
                 flex-shrink: 0;
@@ -421,7 +426,7 @@
             margin: vars.$gutter*2 0;
             text-align: justify;
             transform: skewY(-1deg);
-            background-color: vars.$background-secondary;
+            background-color: vars.$block;
             color: white;
             padding: vars.$gutter*2 0 vars.$gutter*3;
 
@@ -432,7 +437,7 @@
                 position: relative;
                 padding-right: 50px;
                 max-width: 100%;
-                border: 2px solid vars.$background-secondary;
+                border: 2px solid vars.$block;
                 border-radius: 8px 0 0 8px;
                 transform: skewY(1deg);
 
@@ -447,8 +452,8 @@
 
                 &-text {
                     min-width: 33%;
-                    background: vars.$light;
-                    color: vars.$background-secondary;
+                    background: vars.$surface;
+                    color: vars.$ink;
                     font-weight: 700;
                     font-size: vars.$gutter*2.5;
                     padding: 0 vars.$gutter*2;
@@ -468,8 +473,8 @@
                         height: auto;
                         line-height: 50px;
                         border-radius: 0;
-                        background: vars.$background-secondary;
-                        color: vars.$light;
+                        background: vars.$block;
+                        color: vars.$on-block;
                     }
                     
                     @media (max-width: 426px) {
@@ -482,7 +487,7 @@
                     height: 0;
                     border-style: solid;
                     border-width: 60px 100px 0 0;
-                    border-color: vars.$light transparent transparent transparent;
+                    border-color: vars.$surface transparent transparent transparent;
                     position: relative;
                     z-index: 1;
                     flex-shrink: 0;
@@ -516,10 +521,13 @@
                 }
 
                 a {
-                    color: #ffcb69;
+                    color: inherit;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
 
                     &:hover {
-                        color: #ffe0a3;
+                        background-color: white;
+                        color: vars.$background-secondary;
                     }
                 }
 
@@ -531,7 +539,7 @@
 
                 code {
                     background-color: rgba(255, 255, 255, 0.12);
-                    color: #ffcb69;
+                    color: inherit;
                 }
             }
 
@@ -541,21 +549,21 @@
         &-separator {
             display: block;
             width: 100%;
-            border-bottom: vars.$gutter*2 solid vars.$background-secondary;
+            border-bottom: vars.$gutter*2 solid vars.$block;
             margin: vars.$gutter*2 0;
             transform: skewY(-1deg);
         }
 
         u {
             text-decoration: underline;
-            text-decoration-color: vars.$background-secondary;
+            text-decoration-color: vars.$ink;
             text-decoration-thickness: 2px;
         }
 
         blockquote {
-            border-left: 4px solid vars.$background-secondary;
+            border-left: 4px solid vars.$ink;
             margin: 1rem 0;
-            background-color: #eee;
+            background-color: vars.$surface-2;
             padding: 1rem;
         }
 
@@ -572,7 +580,7 @@
         }
 
         code {
-            background-color: #f4f4f4;
+            background-color: vars.$surface-2;
             padding: 0.2rem 0.4rem;
             border-radius: 3px;
             font-family: 'Courier New', monospace;
@@ -630,9 +638,9 @@
         position: static;
         bottom: 0;
         font-size: vars.$gutter * 1.1;
-        color: vars.$background-secondary;
+        color: vars.$ink;
         text-align: center;
-        background-color: vars.$background-secondary;
+        background-color: vars.$block;
         color: white;
         padding: vars.$gutter*1.5 vars.$gutter;
         width: 100%;
@@ -682,10 +690,15 @@
 .reading-progress-container {
   position: sticky;
   top: 70px;
+
+  // Hauteur du menu compact : barre logo (57px) + grille de liens (~44px)
+  @media (max-width: 640px) {
+    top: 101px;
+  }
   left: 0;
   height: 5px;
   width: 100%;
-  background-color: vars.$background-secondary;
+  background-color: vars.$block;
   z-index: 999;
 }
 
@@ -727,12 +740,12 @@
     position: absolute;
     right: 0;
     bottom: -16px;
-    background: white;
+    background: vars.$surface;
     padding: vars.$gutter*0.6;
     width: 150px;
     font-weight: bold;
     font-family: "Indie Flower", 'Comic Sans MS', cursive, sans-serif;
-    box-shadow: 2px 2px 5px vars.$background-secondary;
+    box-shadow: 2px 2px 5px vars.$hard-shadow;
     transform: rotate(-2deg);
 
     @media (max-width: 426px) {
@@ -746,16 +759,16 @@
 // Légende générale pour un groupe d'images
 .post-content-images-general-caption {
     font-size: vars.$gutter * 1.2;
-    color: vars.$background-secondary;
+    color: vars.$ink;
     text-align: center;
     margin: -32px auto 0;
-    background-color: white;
+    background-color: vars.$surface;
     padding: vars.$gutter;
     position: relative;
     z-index: 2;
     width: 90%;
     font-family: "VT323", 'Comic Sans MS', cursive, sans-serif;
-    box-shadow: 2px 2px 5px vars.$background-secondary;
+    box-shadow: 2px 2px 5px vars.$hard-shadow;
     
     @media (max-width: 426px) {
         width: 100%;

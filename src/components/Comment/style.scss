@@ -7,8 +7,8 @@
     margin: 0 auto;
 
     &-title {
-        background-color: vars.$light;
-        color: vars.$background-secondary;
+        background-color: vars.$surface;
+        color: vars.$ink;
         font-size: vars.$gutter*1.5;
         font-weight: bold;
         text-align: center;
@@ -18,8 +18,8 @@
         letter-spacing: 0.5px;
         text-transform: uppercase;
         position: relative;
-        border-top: 2px solid vars.$background-secondary;
-        border-bottom: 2px solid vars.$background-secondary;
+        border-top: 2px solid vars.$ink;
+        border-bottom: 2px solid vars.$ink;
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
         @media(max-width: 426px) {
@@ -58,7 +58,7 @@
                 
                 .comment-list-item-info-badge {
                     background: linear-gradient(135deg, vars.$accent-blue, rgba(59, 130, 246, 0.8));
-                    color: vars.$light;
+                    color: vars.$on-block;
                 }
             }
 
@@ -81,7 +81,7 @@
                 
                 .comment-list-item-info-badge {
                     background: linear-gradient(135deg, vars.$accent-purple, rgba(139, 92, 246, 0.8));
-                    color: vars.$light;
+                    color: vars.$on-block;
                 }
             }
 
@@ -104,7 +104,7 @@
                 
                 .comment-list-item-info-badge {
                     background: linear-gradient(135deg, vars.$success-green, rgba(16, 185, 129, 0.8));
-                    color: vars.$light;
+                    color: vars.$on-block;
                 }
             }
 
@@ -124,10 +124,10 @@
             padding: vars.$gutter*0.5;
             text-align: left;
             margin: vars.$gutter auto;
-            background-color: vars.$light;
+            background-color: vars.$surface;
             box-shadow:
                 0 6px 14px rgba(0, 0, 0, 0.08),
-                4px 8px 0 vars.$background-secondary;
+                4px 8px 0 vars.$hard-shadow;
             flex: 1;
             position: relative;
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
@@ -137,7 +137,7 @@
                 transform: translateY(-1px);
                 box-shadow:
                     0 10px 22px rgba(0, 0, 0, 0.12),
-                    4px 8px 0 vars.$background-secondary;
+                    4px 8px 0 vars.$hard-shadow;
             }
 
             @media(max-width: 426px) {
@@ -173,17 +173,17 @@
                 width: 32px;
                 height: 32px;
                 border-radius: 50%;
-                background: vars.$light;
+                background: vars.$surface;
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 font-weight: bold;
                 font-size: vars.$gutter*1.0;
-                color: vars.$background-secondary;
+                color: vars.$ink;
                 text-transform: uppercase;
                 flex-shrink: 0;
                 box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-                border: 3px solid vars.$background-secondary;
+                border: 3px solid vars.$ink;
                 position: relative;
 
                 @media(max-width: 426px) {
@@ -198,7 +198,7 @@
                 display: flex;
                 flex-direction: column;
                 gap: calc(vars.$gutter * 0.3);
-                border-bottom: 2px solid vars.$background-secondary;
+                border-bottom: 2px solid vars.$ink;
                 position: relative;
 
                 &-header {
@@ -211,7 +211,7 @@
                 &-pseudo {
                     font-weight: bold;
                     text-transform: uppercase;
-                    color: vars.$background-secondary;
+                    color: vars.$ink;
                     font-size: vars.$gutter*1.1;
                     letter-spacing: 0.5px;
                     font-family: "Orbitron", sans-serif;
@@ -236,7 +236,7 @@
                 }
 
                 &-badge {
-                    color: vars.$background-secondary;
+                    color: vars.$ink;
                     padding: 2px 8px;
                     border-radius: 12px;
                     font-size: vars.$gutter*0.8;
@@ -255,7 +255,7 @@
             &-content {
                 line-height: 1.6;
                 margin: calc(vars.$gutter * 0.6) 0;
-                color: vars.$background-secondary;
+                color: vars.$ink;
                 font-size: vars.$gutter*1.05;
                 position: relative;
                 padding-left: calc(vars.$gutter * 0.5);
@@ -272,9 +272,9 @@
 
                 button {
                     padding: calc(vars.$gutter * 0.35) calc(vars.$gutter * 0.9);
-                    border: 2px solid vars.$background-secondary;
-                    background: linear-gradient(135deg, vars.$light, #f8f9fa);
-                    color: vars.$background-secondary;
+                    border: 2px solid vars.$ink;
+                    background: linear-gradient(135deg, vars.$surface, vars.$surface-2);
+                    color: vars.$ink;
                     font-weight: bold;
                     text-transform: uppercase;
                     font-size: vars.$gutter*0.85;
@@ -296,8 +296,8 @@
                     }
 
                     &:hover {
-                        background: linear-gradient(135deg, vars.$background-secondary, #1a1a1a);
-                        color: vars.$alt-color;
+                        background: linear-gradient(135deg, vars.$block, #1a1a1a);
+                        color: white;
                         transform: skewY(-1deg) translateY(-1px);
                         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 

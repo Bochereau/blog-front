@@ -3,7 +3,7 @@
 
 .list {
   text-align: center;
-  color: vars.$background-secondary;
+  color: vars.$ink;
   max-width: 1400px;
   margin: 0 auto;
 
@@ -12,7 +12,7 @@
     font-weight: bold;
     text-transform: uppercase;
     padding: vars.$gutter * 2 0;
-    border-bottom: 2px solid vars.$background-secondary;
+    border-bottom: 2px solid vars.$ink;
 
     @media (max-width: 426px) {
       font-size: vars.$gutter * 1.5;
@@ -50,7 +50,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background-color: white;
+    background-color: vars.$surface;
     border-radius: 8px;
     padding: vars.$gutter*0.5 vars.$gutter;
 
@@ -63,22 +63,24 @@
       font-size: 1rem;
       border: none;
       margin: 0 vars.$gutter;
+      background: transparent;
+      color: inherit;
       // padding: vars.$gutter*0.5;
     }
   
     &-icon {
-      color: #999;
+      color: vars.$muted;
       pointer-events: none;
     }
   
     &-clear {
       cursor: pointer;
-      color: #999;
+      color: vars.$muted;
       border: none;
       background-color: inherit;
       &:hover {
         color: vars.$background-primary;
-        background-color: vars.$background-secondary;
+        background-color: vars.$block;
         border-radius: 5px;
       }
     }
@@ -124,8 +126,9 @@
     margin-bottom: vars.$gutter*0.5;
     display: flex;
     align-items: stretch;
-    border-bottom: 4px solid vars.$background-secondary;
-    background-color: #fff;
+    border: 1px solid vars.$card-edge;
+    border-bottom: 4px solid vars.$ink;
+    background-color: vars.$surface;
 
     &:hover {
       transform: translateY(-2px);
@@ -155,12 +158,14 @@
 
     &-link{
       flex: 1;
+      min-width: 0; // sinon le contenu (titre, tags) impose sa largeur et déborde
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: vars.$gutter*0.8;
       padding: vars.$gutter*0.8;
 
-      @media (max-width: 426px) {
+      @media (max-width: 640px) {
         flex-direction: column;
         align-items: center;
         gap: 10px;
@@ -172,8 +177,10 @@
       flex-direction: column;
       align-items: flex-start;
       gap: vars.$gutter*0.7;
+      min-width: 0;
+      overflow-wrap: anywhere;
 
-      @media (max-width: 426px) {
+      @media (max-width: 640px) {
         flex: 1;
         align-items: center;
       }
@@ -192,18 +199,22 @@
     &-themes {
       justify-self: end;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
       gap: 10px;
+
+      @media (max-width: 640px) {
+        justify-content: center;
+      }
 
       &-item{
         color: white;
         padding: vars.$gutter*0.5 vars.$gutter;
         border-radius: 8px;
-        background-color: vars.$background-secondary;
+        background-color: vars.$block;
         font-size: vars.$gutter*0.8;
         font-weight: bold;
-
-        @media (max-width: 426px) {
-        }   
+        white-space: nowrap;
       }
     }
   }
@@ -212,6 +223,6 @@
     margin-top: vars.$gutter * 2;
     font-style: italic;
     font-size: 1rem;
-    color: #888;
+    color: vars.$muted;
   }
 }

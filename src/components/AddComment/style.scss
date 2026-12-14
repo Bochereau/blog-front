@@ -2,10 +2,10 @@
 @use 'sass:color';
 
 .comment-add {
-    background: vars.$light;
+    background: vars.$surface;
     width: 100%;
     margin: vars.$gutter*3 auto;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 5px 10px 2px vars.$background-secondary;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 5px 10px 2px vars.$hard-shadow;
     transform: skewY(-1deg);
     position: relative;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -25,11 +25,11 @@
         transform: skewY(-1deg) translateY(-3px);
         box-shadow:
             0 12px 35px rgba(0, 0, 0, 0.2),
-            5px 10px 2px vars.$background-secondary;
+            5px 10px 2px vars.$hard-shadow;
     }
 
     &-header {
-        background-color: vars.$background-secondary;
+        background-color: vars.$block;
         margin-bottom: vars.$gutter*2;
     }
 
@@ -41,7 +41,7 @@
         font-family: "Orbitron", sans-serif;
         letter-spacing: 1px;
         text-transform: uppercase;
-        color: vars.$light;
+        color: vars.$on-block;
         transform: skewY(1deg);
         width: 100%;
 
@@ -70,7 +70,7 @@
         font-weight: bold;
         text-transform: uppercase;
         position: relative;
-        border: 2px solid rgba(0, 0, 0, 0.1);
+        border: 2px solid vars.$line;
         margin-bottom: vars.$gutter;
         transform: skewY(1deg);
         margin: vars.$gutter*2;
@@ -135,8 +135,8 @@
 
         &-cancel {
             background: rgba(0, 0, 0, 0.1);
-            color: vars.$background-secondary;
-            border: 2px solid rgba(0, 0, 0, 0.2);
+            color: vars.$ink;
+            border: 2px solid vars.$line;
             padding: vars.$gutter*0.4 vars.$gutter*0.8;
             font-weight: bold;
             cursor: pointer;
@@ -148,7 +148,7 @@
             overflow: hidden;
 
             &:hover {
-                background: linear-gradient(135deg, vars.$background-secondary, #1a1a1a);
+                background: linear-gradient(135deg, vars.$block, #1a1a1a);
                 color: vars.$success-green;
                 box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 
@@ -196,7 +196,7 @@
         &-label {
             font-size: vars.$gutter*1.1;
             font-weight: bold;
-            color: vars.$background-secondary;
+            color: vars.$ink;
             text-transform: uppercase;
             letter-spacing: 0.5px;
             font-family: "Orbitron", sans-serif;
@@ -221,27 +221,27 @@
             width: 100%;
             padding: vars.$gutter*0.8 vars.$gutter;
             border: 2px solid vars.$background-primary;
-            background: linear-gradient(135deg, vars.$light, #f8f9fa);
+            background: linear-gradient(135deg, vars.$surface, vars.$surface-2);
             font-size: vars.$gutter;
             border-radius: 8px;
 
             &::placeholder {
-                color: #adb5bd;
+                color: vars.$muted;
                 font-style: italic;
             }
 
             &:focus {
-                border: 2px solid vars.$background-secondary;
+                border: 2px solid vars.$ink;
             }
 
             &--valid {
                 border-color: vars.$link-color;
-                background: linear-gradient(135deg, rgba(17, 218, 141, 0.05), vars.$light);
+                background: linear-gradient(135deg, rgba(17, 218, 141, 0.05), vars.$surface);
             }
 
             &--error {
                 border-color: vars.$error-color;
-                background: linear-gradient(135deg, rgba(235, 55, 55, 0.05), vars.$light);
+                background: linear-gradient(135deg, rgba(235, 55, 55, 0.05), vars.$surface);
             }
 
             @media(max-width: 768px) {
@@ -266,7 +266,7 @@
             font-weight: bold;
             background: rgba(255, 255, 255, 0.9);
             padding: 4px 8px;
-            border: 1px solid #e1e5e9;
+            border: 1px solid vars.$line;
             border-radius: 4px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 
@@ -287,8 +287,8 @@
             width: 100%;
             min-height: 120px;
             padding: vars.$gutter*0.8 vars.$gutter;
-            border: 2px solid #e1e5e9;
-            background: linear-gradient(135deg, vars.$light, #f8f9fa);
+            border: 2px solid vars.$line;
+            background: linear-gradient(135deg, vars.$surface, vars.$surface-2);
             font-size: vars.$gutter;
             font-family: inherit;
             resize: none;
@@ -296,17 +296,17 @@
             line-height: 1.6;
 
             &::placeholder {
-                color: #adb5bd;
+                color: vars.$muted;
                 font-style: italic;
             }
 
             &:focus {
-                border: 2px solid vars.$background-secondary;
+                border: 2px solid vars.$ink;
             }
 
             &--valid {
                 border-color: vars.$link-color;
-                background: linear-gradient(135deg, rgba(17, 218, 141, 0.05), vars.$light);
+                background: linear-gradient(135deg, rgba(17, 218, 141, 0.05), vars.$surface);
             }
 
             @media(max-width: 768px) {
@@ -349,9 +349,9 @@
             font-size: vars.$gutter*1.1;
             font-weight: bold;
             cursor: pointer;
-            border: 3px solid vars.$background-secondary;
-            background: linear-gradient(135deg, vars.$light, #f8f9fa);
-            color: vars.$background-secondary;
+            border: 3px solid vars.$ink;
+            background: linear-gradient(135deg, vars.$surface, vars.$surface-2);
+            color: vars.$ink;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             min-width: 200px;
             text-transform: uppercase;
@@ -390,10 +390,10 @@
                 border-color: vars.$success-green;
                 background: vars.$success-green;
                 color: vars.$background-secondary;
-                box-shadow: 0 4px 15px rgba(239, 204, 0, 0.3);
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 
                 &:hover {
-                    background: linear-gradient(135deg, vars.$background-secondary, #1a1a1a);
+                    background: linear-gradient(135deg, vars.$block, #1a1a1a);
                     color: vars.$success-green;
                     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
 

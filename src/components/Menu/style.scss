@@ -1,32 +1,63 @@
 @use '../../styles/vars';
 @use 'sass:color';
+@use 'sass:math';
+
+// Bascule petit écran : en dessous, barre logo + grille de 4 liens
+$menu-compact: 640px;
+// Taille commune du logo et du bouton thème dans la barre compacte, et marge latérale
+$menu-icon: 40px;
+$menu-edge: vars.$gutter;
 
 .menu{
     position: sticky;
     top: 0;
     z-index: 1000;
+
+    // ---- Barre du haut (petits écrans) ----
     &-small {
-        width: 100%;
-        background-color: vars.$background-secondary;
-        align-items: center;
-        justify-content: center;
-        border-bottom: 2px solid vars.$background-primary;
         display: none;
-        @media (max-width: 426px) {
+        position: relative;
+        height: 56px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 $menu-edge;
+        background-color: vars.$block;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+
+        @media (max-width: $menu-compact) {
             display: flex;
         }
+
+        &-home{
+            display: flex;
+            width: $menu-icon;
+            height: $menu-icon;
+        }
+
+        // logo.png fait 356×232 px mais le cercle n'occupe que x 81→261, y 19→202 :
+        // on dimensionne l'image pour que le cercle mesure $menu-icon, puis on rogne
+        // les marges transparentes, pour un alignement exact avec le bouton thème.
         &-logo{
+            $scale: math.div($menu-icon, 183px);
             display: block;
-            height:70px;
+            flex-shrink: 0;
+            height: 232px * $scale;
+            margin: (-19px * $scale) (-95px * $scale) (-30px * $scale) (-81px * $scale);
         }
     }
+
+    // ---- Navigation ----
     &-nav{
         display: flex;
         align-items: center;
         justify-content: space-around;
         font-family: "VT323", monospace;
-        @media (max-width: 426px) {
+
+        @media (max-width: $menu-compact) {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
             padding: 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.25);
         }
     }
     &-list{
@@ -34,13 +65,17 @@
         align-items: center;
         justify-content: space-around;
         flex: 1;
-        @media (max-width: 426px) {
-            padding: 0;
+
+        // Les deux listes s'effacent : leurs liens deviennent les cellules de la grille
+        @media (max-width: $menu-compact) {
+            display: contents;
         }
+
         &-link{
             text-transform: uppercase;
             font-weight: bold;
             text-align: center;
+            white-space: nowrap;
             color: white;
             font-size: vars.$gutter*1.8;
             padding: vars.$gutter;
@@ -48,19 +83,89 @@
                 transform: translateY(-3px);
                 transition: all 200ms ease-in-out;
             }
-            @media (max-width: 768px) {
+            @media (max-width: 900px) {
                 font-size: vars.$gutter*1.5;
+                padding: vars.$gutter vars.$gutter*0.6;
             }
-            @media (max-width: 426px) {
-                font-size: vars.$gutter*1.2;
+
+            @media (max-width: $menu-compact) {
+                padding: 0;
+                font-size: clamp(15px, 4.6vw, 22px);
+                letter-spacing: 0.5px;
+
+                // Filet entre chaque lien, y compris entre les deux listes
+                border-left: 1px solid rgba(255, 255, 255, 0.25);
+
+                &:hover{
+                    transform: none;
+                }
+
+                a{
+                    display: block;
+                    padding: 11px 2px 9px;
+                    transition: background-color 200ms ease, color 200ms ease;
+                }
+
+                // Onglet actif : inversion noir / blanc
+                .active{
+                    border-bottom: none;
+                    background-color: white;
+                    color: vars.$background-secondary;
+                }
+            }
+        }
+        &-home{
+            @media (max-width: $menu-compact) {
+                display: none;
             }
         }
         &-logo{
             height:70px;
             vertical-align: middle;
-            @media (max-width: 426px) {
+            @media (max-width: $menu-compact) {
                 display: none;
             }
+        }
+    }
+
+    // ---- Bouton thème ----
+    &-theme{
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-right: vars.$gutter;
+        border: 2px solid white;
+        border-radius: 50%;
+        background: transparent;
+        color: white;
+        cursor: pointer;
+        transition: color 200ms ease, background-color 200ms ease, transform 400ms ease;
+
+        &:hover,
+        &:focus-visible{
+            background-color: white;
+            color: vars.$background-secondary;
+            transform: rotate(-30deg);
+        }
+
+        &:focus-visible{
+            outline: 2px solid white;
+            outline-offset: 3px;
+        }
+
+        &--wide{
+            @media (max-width: $menu-compact) {
+                display: none;
+            }
+        }
+
+        &--small{
+            width: $menu-icon;
+            height: $menu-icon;
+            margin: 0;
         }
     }
     &-search{
@@ -112,4 +217,10 @@
 
 .active{
     border-bottom: 5px solid white;
+}
+// Pas de filet avant le premier lien de la nav compacte
+@media (max-width: $menu-compact) {
+    .menu-list:first-child > .menu-list-link:first-child {
+        border-left: none;
+    }
 }

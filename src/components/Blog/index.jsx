@@ -3,8 +3,8 @@ import {
     Routes,
     Route
 } from "react-router-dom";
-import { useDispatch } from 'react-redux';
-import { getPosts, getTheme } from '../../actions';
+import { useDispatch, useSelector } from 'react-redux';
+import { getPosts, getTheme, changeColor } from '../../actions';
 
 import './style.scss';
 
@@ -38,6 +38,25 @@ const Blog = () => {
     useEffect(() => {
         dispatch(getPosts());
         dispatch(getTheme());
+    }, [dispatch]);
+
+    const light = useSelector((state) => state.lightTheme);
+
+    // Reporte le thème sur <html> (variables CSS de styles/_theme.scss)
+    useEffect(() => {
+        document.documentElement.dataset.theme = light ? 'light' : 'dark';
+    }, [light]);
+
+    // Suit le thème du système tant que le visiteur n'a pas choisi lui-même
+    useEffect(() => {
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const onChange = (event) => {
+            let stored = null;
+            try { stored = localStorage.getItem('theme'); } catch (e) { /* stockage indisponible */ }
+            if (!stored) dispatch(changeColor(!event.matches));
+        };
+        media.addEventListener('change', onChange);
+        return () => media.removeEventListener('change', onChange);
     }, [dispatch]);
 
     return (

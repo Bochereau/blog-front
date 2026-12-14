@@ -22,3 +22,17 @@ $warning-orange: #f59e0b;     // Orange doré
 $neutral-gray: #6b7280;       // Gris moyen
 
 $paragraph-header: #90caf9;
+
+// Couleurs thémables (clair / sombre) : alias vers les variables CSS de _theme.scss.
+// Ce sont des var(--...) : ne pas les passer aux fonctions Sass (color.adjust, rgba...).
+$page: var(--page);
+$surface: var(--surface);
+$surface-2: var(--surface-2);
+$ink: var(--ink);
+$ink-soft: var(--ink-soft);
+$muted: var(--muted);
+$line: var(--line);
+$card-edge: var(--card-edge);
+$block: var(--block);
+$on-block: var(--on-block);
+$hard-shadow: var(--hard-shadow);

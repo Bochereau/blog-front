@@ -1,15 +1,53 @@
 @use '../../styles/vars';
 @use 'sass:color';
 
+// Fond monochrome "bandeau oblique" : une large bande diagonale aux bords adoucis,
+// qui reprend les blocs inclinés et les triangles des articles, un vignettage léger
+// et un grain argentique. 100 % CSS (le grain est un SVG en data URI) ; il suit le
+// thème clair / sombre via les variables de styles/_theme.scss.
+// Porté par des pseudo-éléments fixes plutôt que background-attachment: fixed,
+// mal géré par Safari iOS et coûteux au défilement.
+$grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
 .wrapper{
+    position: relative;
+    isolation: isolate;
     min-height:100vh;
     display: flex;
     flex-direction: column;
-    background-color: vars.$light;
-    background-image: url('../../assets/image/background_image.png');
-    background-repeat: repeat;
-    background-position: top left;
-    background-attachment: fixed;
+    color: vars.$ink;
+
+    &::before,
+    &::after{
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    // Bande oblique + vignettage
+    &::before{
+        background-color: vars.$page;
+        background-image:
+            radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, var(--page-vignette) 100%),
+            linear-gradient(160deg,
+                transparent 0 34%,
+                var(--page-slab) calc(34% + 1.5px) 66%,
+                transparent calc(66% + 1.5px));
+    }
+
+    // Grain
+    &::after{
+        background-image: $grain;
+        background-size: 180px 180px;
+        opacity: var(--page-grain-opacity);
+        mix-blend-mode: multiply;
+
+        [data-theme='dark'] &{
+            mix-blend-mode: screen;
+        }
+    }
 }
 
 .page{
@@ -21,12 +59,12 @@
 }
 
 .on{
-    border: 2px solid vars.$alt-color;
+    border: 2px solid white;
     background-color: vars.$background-secondary;
-    color: vars.$alt-color;
+    color: white;
     
     &:hover{
-        background-color: vars.$alt-color;
+        background-color: white;
         color: vars.$background-secondary;
     }
 }

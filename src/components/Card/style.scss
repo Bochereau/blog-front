@@ -7,11 +7,11 @@
     justify-content: center;
     color: white;
     text-shadow: 0px 0px 15px black;
-    box-shadow: 8px 10px 0 black;
+    box-shadow: 8px 10px 0 vars.$hard-shadow;
     border: 1px solid white;
     border-radius: 8px;
     @media(max-width: 426px) {
-        box-shadow: 5px 10px 0 black;
+        box-shadow: 5px 10px 0 vars.$hard-shadow;
     }
 
     &-img {

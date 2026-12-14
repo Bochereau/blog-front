@@ -40,7 +40,8 @@ const initialState = {
   message: '',
   postId: null,
   alert: '',
-  lightTheme: true,
+  // Thème initial posé sur <html> par le script inline d'index.html
+  lightTheme: typeof document === 'undefined' || document.documentElement.dataset.theme !== 'dark',
   replyTo: null,
   replyToPseudo: null
 };
@@ -126,7 +127,7 @@ const reducer = (state = initialState, action = {}) => {
     case CHANGE_COLOR:
       return {
         ...state,
-        lightTheme: !state.lightTheme,
+        lightTheme: typeof action.bool === 'boolean' ? action.bool : !state.lightTheme,
       }
     case HANDLE_API_ERROR:
       return {

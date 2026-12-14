@@ -101,11 +101,12 @@
 // Conteneur du contenu avec les différents modes d'affichage
 .preview-content-wrapper {
   margin: 0 auto;
-  background-color: vars.$background-primary;
-  background-image: url('../../assets/image/background_image.png');
-  background-repeat: repeat;
-  background-position: top left;
-  background-attachment: fixed;
+  // Même fond que le site public, sans le grain (voir Blog/style.scss)
+  background-color: var(--page);
+  background-image: linear-gradient(160deg,
+          transparent 0 34%,
+          var(--page-slab) calc(34% + 1.5px) 66%,
+          transparent calc(66% + 1.5px));
   
   &.preview-desktop-view {
     width: 100%;

@@ -5,7 +5,7 @@
     &-container {
         text-align: center;
         margin: vars.$gutter*2 auto;
-        color: vars.$background-secondary;
+        color: vars.$ink;
         @media(max-width: 426px){
             margin: vars.$gutter;
         }
@@ -39,13 +39,13 @@
             display: inline-block;
             margin-top: vars.$gutter*2;
             padding: vars.$gutter*0.5 vars.$gutter*1.5;
-            color: vars.$background-secondary;
-            border: 3px solid vars.$background-secondary;
+            color: vars.$ink;
+            border: 3px solid vars.$ink;
             border-radius: 5px;
             font-size: vars.$gutter*1.2;
             font-weight: bold;
             &:hover{
-                background-color: vars.$background-secondary;
+                background-color: vars.$block;
                 color: vars.$background-primary;
             }
         }

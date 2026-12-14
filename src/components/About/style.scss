@@ -3,7 +3,7 @@
 
 .about {
     text-align: center;
-    color: vars.$background-secondary;
+    color: vars.$ink;
     text-align: left;
     line-height: 1.3;
     font-size: vars.$gutter*1.3;
@@ -22,11 +22,11 @@
 
 // Nouvelle structure pour les membres
 .member-card {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    color: vars.$background-secondary;
+    background: linear-gradient(135deg, vars.$surface 0%, vars.$surface-2 100%);
+    color: vars.$ink;
     overflow: hidden;
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
-    border: 2px solid vars.$background-secondary;
+    border: 2px solid vars.$ink;
 
     .member-content {
         display: flex;
@@ -42,12 +42,12 @@
         display: flex;
         flex-direction: column;
         padding: vars.$gutter*2;
-        background: vars.$background-secondary;
-        border-right: 3px solid vars.$light;
+        background: vars.$block;
+        border-right: 3px solid vars.$on-block;
 
         @media(max-width: 768px) {
             border-right: none;
-            border-bottom: 3px solid vars.$light;
+            border-bottom: 3px solid vars.$on-block;
         }
 
         .member-header {
@@ -74,7 +74,7 @@
                     height: 120px;
                     border-radius: 50%;
                     object-fit: cover;
-                    border: 4px solid vars.$light;
+                    border: 4px solid vars.$on-block;
 
                     @media(max-width: 426px) {
                         width: 100px;
@@ -87,7 +87,7 @@
                 font-size: vars.$gutter*2.5;
                 font-weight: bold;
                 margin: 0;
-                color: vars.$light;
+                color: vars.$on-block;
 
                 @media(max-width: 426px) {
                     font-size: vars.$gutter*2;
@@ -122,7 +122,7 @@
     .member-details {
         flex: 1;
         padding: 0;
-        background: vars.$background-secondary;
+        background: vars.$block;
         display: flex;
 
         .games-section {
@@ -131,7 +131,7 @@
 
             h3 {
                 font-size: vars.$gutter;
-                color: vars.$light;
+                color: vars.$on-block;
                 text-transform: uppercase;
                 letter-spacing: 3px;
                 text-align: center;
@@ -149,7 +149,7 @@
                     position: relative;
                     background: rgba(255, 255, 255, 0.03);
                     padding: vars.$gutter*0.9 vars.$gutter*1.5;
-                    color: vars.$light;
+                    color: vars.$on-block;
                     font-size: vars.$gutter*1.1;
                     font-weight: 300;
                     letter-spacing: 0.5px;

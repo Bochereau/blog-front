@@ -121,7 +121,7 @@
             position: relative;
             overflow: hidden;
             border-radius: 8px;
-            background-color: vars.$background-secondary;
+            background-color: vars.$block;
             display: flex;
             justify-content: center;
             @media(max-width: 426px) {
@@ -238,7 +238,7 @@
     -webkit-transition: 0.4s;
     transition: 0.4s;
     box-shadow: 0 0px 15px #2020203d;
-    background: white url('https://i.ibb.co/7JfqXxB/sunny.png');
+    background: vars.$surface url('https://i.ibb.co/7JfqXxB/sunny.png');
     background-repeat: no-repeat;
     background-position: center;
 }
