@@ -8,7 +8,7 @@
   right: 0;
   bottom: 0;
   z-index: 1000;
-  background-color: #f0f0f0;
+  background-color: vars.$surface-2;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -19,8 +19,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: #f5f5f5;
-  border-bottom: 1px solid #ddd;
+  background-color: vars.$surface-2;
+  border-bottom: 1px solid vars.$line;
   position: sticky;
   top: 0;
   z-index: 10;
@@ -42,7 +42,7 @@
 
 .device-btn {
   background: none;
-  border: 1px solid #ccc;
+  border: 1px solid vars.$line;
   border-radius: 4px;
   padding: 0.5rem;
   cursor: pointer;
@@ -50,13 +50,13 @@
   transition: all 0.2s ease;
   
   &:hover {
-    background-color: #f0f0f0;
+    background-color: vars.$surface-2;
     border-color: #aaa;
   }
   
   &.active {
-    background-color: vars.$background-secondary;
-    border-color: vars.$background-secondary;
+    background-color: vars.$block;
+    border-color: vars.$block;
     color: vars.$background-primary;
   }
 }
@@ -84,7 +84,7 @@
 }
 
 .close-preview-btn {
-  background-color: vars.$background-secondary;
+  background-color: vars.$block;
   color: vars.$background-primary;
   border: none;
   padding: 0.5rem 1rem;
@@ -114,12 +114,12 @@
   
   &.preview-tablet-view {
     width: 768px;
-    border: 5px solid black;
+    border: 5px solid vars.$ink;
   }
   
   &.preview-mobile-view {
     width: 375px;
-    border: 5px solid black;
+    border: 5px solid vars.$ink;
   }
 }
 
@@ -157,5 +157,5 @@
 }
 
 .quill{
-  background-color: #fff;
+  background-color: vars.$surface;
 }

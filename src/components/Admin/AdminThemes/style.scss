@@ -14,8 +14,8 @@
     margin-bottom: 2rem;
 
     &-fieldset {
-      background: #fff;
-      border: 1px solid #e3e3e3;
+      background: vars.$surface;
+      border: 1px solid vars.$line;
       border-radius: 10px;
       padding: 1.25rem 1.25rem 1rem;
       box-shadow: 0 2px 6px rgba(0,0,0,0.06);
@@ -38,8 +38,9 @@
       line-height: 1;
       height: 44px;
       border-radius: 8px;
-      border: 1px solid #cfcfcf;
-      background-color: #fff;
+      border: 1px solid vars.$line;
+      background-color: vars.$surface;
+      color: vars.$ink;
       transition: border-color .15s ease, box-shadow .15s ease;
       flex: 1;
 
@@ -54,8 +55,8 @@
       width: 100px;
       height: 44px;
       padding: 0 vars.$gutter*0.2 ;
-      border: 1px solid #cfcfcf;
-      background: #fff;
+      border: 1px solid vars.$line;
+      background: vars.$surface;
 
       @media (max-width: 426px) {
         width: 100%;
@@ -90,7 +91,7 @@
   &-add {
     padding: 0.5rem 1rem;
     font-weight: bold;
-    background-color: vars.$background-secondary;
+    background-color: vars.$block;
     color: vars.$background-primary;
     border-radius: 5px;
     border: none;
@@ -120,7 +121,7 @@
   align-items: center;
   gap: 1rem;
   justify-content: space-between;
-  background-color: white;
+  background-color: vars.$surface;
   padding: 0.5rem 1rem;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -157,7 +158,7 @@
     padding: 0.5rem;
     font-size: 1rem;
     border-radius: 5px;
-    border: 1px solid #ccc;
+    border: 1px solid vars.$line;
     width: 150px;
 
     @media (max-width: 768px) {
@@ -194,7 +195,7 @@
     height: 30px;
     border-radius: 5px;
     flex: 0 0 60px;
-    border: 2px solid black;
+    border: 2px solid vars.$ink;
 
     @media (max-width: 768px) {
       width: 60px;

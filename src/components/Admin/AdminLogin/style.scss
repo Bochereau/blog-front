@@ -6,9 +6,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background-color: vars.$background-primary;
-  color: vars.$background-secondary;
+  color: vars.$ink;
   margin-top: vars.$gutter*3;
+  padding-bottom: vars.$gutter*3;
 
   h2 {
     font-size: 2rem;
@@ -24,15 +24,32 @@
     input {
       padding: vars.$gutter;
       border-radius: 8px;
-      border: 1px solid #ccc;
+      border: 1px solid vars.$line;
+      background-color: vars.$surface;
+      color: vars.$ink;
       font-size: 1rem;
+
+      &::placeholder {
+        color: vars.$muted;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: vars.$ink;
+      }
+
+      // Champs pré-remplis par le navigateur : garder les couleurs du thème
+      &:-webkit-autofill {
+        -webkit-text-fill-color: vars.$ink;
+        box-shadow: 0 0 0 100px vars.$surface inset;
+      }
     }
 
     button {
       padding: vars.$gutter*0.5 vars.$gutter;
-      background-color: vars.$background-secondary;
+      background-color: vars.$block;
       color: vars.$background-primary;
-      border: none;
+      border: 1px solid transparent;
       border-radius: 8px;
       font-weight: bold;
       font-size: 1rem;
@@ -43,5 +60,14 @@
         background-color: color.adjust(vars.$background-secondary, $lightness: -10%);
       }
     }
+  }
+}
+// Thème sombre : bouton contouré de blanc, inversé au survol
+[data-theme='dark'] .admin-login form button {
+  border-color: vars.$on-block;
+
+  &:hover {
+    background-color: vars.$on-block;
+    color: vars.$block;
   }
 }

@@ -41,7 +41,9 @@
       .admin-select, .admin-search {
         padding: 0.5rem;
         border-radius: 4px;
-        border: 1px solid #ccc;
+        border: 1px solid vars.$line;
+        background-color: vars.$surface;
+        color: vars.$ink;
         
         @media (max-width: 768px) {
           width: 100%;
@@ -62,15 +64,15 @@
     .comments-count {
       margin-bottom: 1rem;
       font-style: italic;
-      color: #666;
+      color: vars.$muted;
     }
     
     .no-comments {
       text-align: center;
       padding: 2rem;
-      background-color: #f5f5f5;
+      background-color: vars.$surface-2;
       border-radius: 8px;
-      color: #666;
+      color: vars.$muted;
     }
     
     .comments-list {
@@ -79,7 +81,7 @@
       gap: 1rem;
       
       .comment-item {
-        background-color: white;
+        background-color: vars.$surface;
         border-radius: 8px;
         padding: 1.5rem;
         box-shadow: 0 1px 3px rgba(0,0,0,0.1);
@@ -113,14 +115,14 @@
             }
             
             .comment-date {
-              color: #666;
+              color: vars.$muted;
               font-size: 0.9rem;
             }
           }
           
           .comment-post {
             font-style: italic;
-            color: #666;
+            color: vars.$muted;
             
             @media (max-width: 768px) {
               font-size: 0.9rem;
@@ -135,7 +137,7 @@
         
         .comment-reply-info {
           font-size: 0.9rem;
-          color: #666;
+          color: vars.$muted;
           font-style: italic;
           margin-bottom: 1rem;
         }
@@ -183,7 +185,9 @@
             min-height: 100px;
             padding: 0.8rem;
             border-radius: 4px;
-            border: 1px solid #ccc;
+            border: 1px solid vars.$line;
+            background-color: vars.$surface;
+            color: vars.$ink;
             margin-bottom: 0.5rem;
           }
           

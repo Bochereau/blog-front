@@ -33,3 +33,13 @@
     }
   }
 }
+
+// Thème sombre : contour blanc pour détacher les boutons du fond
+[data-theme='dark'] .admin-dashboard-link {
+  border: 1px solid rgba(255, 255, 255, 0.85);
+
+  &:hover {
+    background: #fff;
+    color: #111;
+  }
+}
