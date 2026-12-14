@@ -339,8 +339,8 @@
 
             &-text {
                 min-width: 33%;
-                background: vars.$block;
-                color: white;
+                background: vars.$title-bg;
+                color: vars.$title-fg;
                 font-weight: 700;
                 font-size: vars.$gutter*2.5;
                 padding: 0 vars.$gutter*2;
@@ -373,7 +373,7 @@
                 height: 0;
                 border-style: solid;
                 border-width: 60px 100px 0 0;
-                border-color: vars.$block transparent transparent transparent;
+                border-color: vars.$title-bg transparent transparent transparent;
                 position: relative;
                 z-index: 1;
                 flex-shrink: 0;
@@ -452,8 +452,8 @@
 
                 &-text {
                     min-width: 33%;
-                    background: vars.$surface;
-                    color: vars.$ink;
+                    background: vars.$title-alt-bg;
+                    color: vars.$title-alt-fg;
                     font-weight: 700;
                     font-size: vars.$gutter*2.5;
                     padding: 0 vars.$gutter*2;
@@ -473,8 +473,8 @@
                         height: auto;
                         line-height: 50px;
                         border-radius: 0;
-                        background: vars.$block;
-                        color: vars.$on-block;
+                        background: vars.$title-bg;
+                        color: vars.$title-fg;
                     }
                     
                     @media (max-width: 426px) {
@@ -487,7 +487,7 @@
                     height: 0;
                     border-style: solid;
                     border-width: 60px 100px 0 0;
-                    border-color: vars.$surface transparent transparent transparent;
+                    border-color: vars.$title-alt-bg transparent transparent transparent;
                     position: relative;
                     z-index: 1;
                     flex-shrink: 0;

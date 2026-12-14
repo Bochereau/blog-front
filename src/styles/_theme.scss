@@ -30,6 +30,12 @@
 
     // Ombres portées "pleines" (décalées, sans flou)
     --hard-shadow: #030303;
+
+    // Titres de section des articles : onglet noir sur la page, onglet blanc dans les blocs noirs
+    --title-bg: var(--block);
+    --title-fg: var(--on-block);
+    --title-alt-bg: var(--surface);
+    --title-alt-fg: var(--ink);
 }
 
 [data-theme='dark'] {
@@ -53,6 +59,12 @@
     --on-block: #f5f5f5;
 
     --hard-shadow: rgba(236, 235, 230, 0.88);
+
+    // En sombre, tous les titres de section passent en clair avec texte sombre
+    --title-bg: #d4d3ce;
+    --title-fg: #0a0a0a;
+    --title-alt-bg: #d4d3ce;
+    --title-alt-fg: #0a0a0a;
 }
 
 body {
