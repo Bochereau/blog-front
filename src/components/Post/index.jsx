@@ -176,7 +176,10 @@ const Post = ({
 
   return (
     <article
-      className={classNames("post", { "post--backdrop": hasBackground })}
+      className={classNames("post", {
+        "post--backdrop": hasBackground,
+        "post--shapes": hasBackground && background.backgroundShapes.length > 0,
+      })}
       data-tone-light={textTones?.light}
       data-tone-dark={textTones?.dark}
     >

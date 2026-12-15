@@ -5,6 +5,9 @@
 // - backgroundSpread : place de la couleur principale, en %
 // - backgroundIntensity : opacité des couleurs sur le fond du site, en %
 // - backgroundGrain : texture légère par-dessus les couleurs
+// - backgroundShapes : formes posées sur les couleurs, de l'arrière vers l'avant, chacune avec
+//   type (SHAPE_TYPES), color, x et y en % du cadre, size en % de sa hauteur, width en % de size,
+//   rotation en degrés et opacity en %. Elles ne comptent pas dans la teinte du texte.
 export const POST_BACKGROUND_DEFAULTS = {
     backgroundColor: "",
     backgroundColor2: "",
@@ -14,7 +17,10 @@ export const POST_BACKGROUND_DEFAULTS = {
     backgroundSpread: 50,
     backgroundIntensity: 100,
     backgroundGrain: false,
+    backgroundShapes: [],
 };
+
+export const MAX_SHAPES = 8;
 
 // Extrait les réglages d'un post ; les articles plus anciens reçoivent les valeurs par défaut
 export const getPostBackground = (post) => Object.fromEntries(
@@ -149,8 +155,12 @@ export const getPostTextTones = (settings) => {
     };
 };
 
+const shape = (type, color, x, y, size, width = 100, rotation = 0, opacity = 100) => ({
+    type, color, x, y, size, width, rotation, opacity,
+});
+
 // Ambiances prêtes à l'emploi, par style : un clic remplit tous les réglages,
-// sauf le grain qui reste au choix
+// sauf le grain et les formes, qui restent au choix
 const presets = (backgroundStyle, rows) => rows.map(
     ([name, backgroundColor, backgroundColor2, backgroundColor3, backgroundAngle, backgroundSpread]) => ({
         name,
@@ -192,3 +202,56 @@ export const POST_BACKGROUND_PRESETS = {
         ["Violet et orange", "#5b2a86", "#ff8a1f", "", 90, 70],
     ]),
 };
+
+// Scènes prêtes à l'emploi : une ambiance et ses formes. Celles du milieu sont cachées par le
+// texte sur ordinateur, mais ce sont elles qu'on voit sur téléphone.
+const scene = (name, colors, backgroundShapes) => {
+    const [{ settings }] = presets("linear", [[name, ...colors]]);
+    return { name, settings: { ...settings, backgroundShapes } };
+};
+export const POST_BACKGROUND_SCENES = [
+    scene("Moulin", ["#7fa79b", "#efd08a", "#c98f4e", 180, 60], [
+        shape("rectangle", "#5e3a22", 70, 93, 60, 22, 76, 40),
+        shape("rectangle", "#d9ab68", 90, 74, 60, 32),
+        shape("rectangle", "#9a663a", 94.5, 74, 60, 9),
+        shape("triangle", "#6b3d24", 90, 39, 13, 180),
+        shape("arch", "#4a2b1a", 88.5, 94, 16, 50),
+        shape("mill", "#4a2b1a", 90, 44, 66, 100, 20),
+    ]),
+    scene("Soleil levant", ["#fbe3b5", "#f6a35c", "", 180, 50], [
+        shape("rays", "#e8432e", 50, 70, 260, 100, 0, 45),
+        shape("circle", "#e8432e", 50, 70, 60),
+    ]),
+    scene("Montagnes", ["#9fc6dd", "#f1e3d3", "", 180, 55], [
+        shape("circle", "#fff6dc", 20, 24, 18),
+        shape("triangle", "#8ba3b8", 80, 66, 80, 130),
+        shape("triangle", "#6c879f", 12, 72, 70, 140),
+        shape("triangle", "#6c879f", 46, 74, 56, 110),
+        shape("triangle", "#3f5871", 94, 82, 60, 150),
+        shape("triangle", "#2f4357", 2, 88, 50, 160),
+    ]),
+    scene("Clair de lune", ["#0b1433", "#2c3f7a", "", 180, 60], [
+        shape("circle", "#f3efd2", 88, 28, 26),
+        shape("ring", "#f3efd2", 88, 28, 42, 100, 0, 18),
+        shape("wave", "#1f3264", 50, 92, 50, 360),
+        shape("wave", "#14224a", 54, 102, 50, 420),
+    ]),
+    scene("Ville", ["#f08a5d", "#b83b5e", "#3a1c4a", 180, 45], [
+        shape("circle", "#ffd27a", 10, 40, 34),
+        shape("rectangle", "#4d2350", 6, 80, 60, 30),
+        shape("rectangle", "#32173d", 15, 86, 50, 26),
+        shape("rectangle", "#4d2350", 86, 76, 70, 26),
+        shape("rectangle", "#32173d", 95, 84, 60, 36),
+        shape("rectangle", "#4d2350", 43, 82, 60, 22),
+        shape("rectangle", "#4d2350", 59, 78, 60, 20),
+        shape("rectangle", "#32173d", 51, 88, 60, 24),
+    ]),
+    scene("Arches", ["#f4e4cf", "#dfa98c", "", 180, 55], [
+        shape("arch", "#c8694f", 8, 68, 80, 60),
+        shape("arch", "#7c3a3a", 8, 78, 60, 52),
+        shape("arch", "#c8694f", 92, 68, 80, 60),
+        shape("arch", "#7c3a3a", 92, 78, 60, 52),
+        shape("arch", "#c8694f", 50, 79, 66, 56),
+        shape("arch", "#7c3a3a", 50, 86, 50, 50),
+    ]),
+];

@@ -678,9 +678,11 @@
     }
   }
 
+  // Mêmes proportions que le cadre de composition (BackdropShapes)
   &-sample {
-    height: 220px;
-    margin-top: vars.$gutter;
+    flex: 1 1 480px;
+    max-width: 800px;
+    aspect-ratio: 16 / 10;
   }
 
   &-presets-title {
@@ -758,6 +760,89 @@
     border: 0;
     background: none;
     accent-color: vars.$ink;
+  }
+
+  button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+// Formes posées sur le fond (PostShapesField)
+.post-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: vars.$gutter*1.5;
+  margin-top: vars.$gutter;
+
+  &-panel {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: vars.$gutter*0.75;
+  }
+
+  &-types {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    button {
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      border: 1px solid vars.$line;
+      border-radius: 4px;
+      background: vars.$surface;
+      color: vars.$ink;
+      cursor: pointer;
+    }
+
+    svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &-range-label {
+    width: 5em;
+  }
+
+  // Repère : largeur du bloc de texte sur un écran d'ordinateur
+  &-text-area {
+    position: absolute;
+    inset: 30% 12.5% 0;
+    border: 1px dashed rgba(255, 255, 255, 0.8);
+    border-bottom: 0;
+    outline: 1px dashed rgba(0, 0, 0, 0.35);
+    color: white;
+    text-shadow: 0 0 3px black;
+    text-align: center;
+    font-size: 0.8rem;
+    pointer-events: none;
+  }
+
+  &-handle {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    border: 2px solid white;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-size: 0.8rem;
+    cursor: grab;
+    touch-action: none;
+
+    &.is-active {
+      background: vars.$accent-blue;
+      z-index: 1;
+    }
   }
 }
 

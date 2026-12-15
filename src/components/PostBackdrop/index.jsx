@@ -3,6 +3,7 @@ import PropTypes from "prop-types";
 import classNames from "classnames";
 
 import { buildPostBackground } from "../../utils/postBackground";
+import BackdropShapes from "./BackdropShapes";
 import "./style.scss";
 
 // Fond coloré d'un article : reste fixe derrière le contenu qui défile.
@@ -16,7 +17,9 @@ const PostBackdrop = ({ settings }) => (
                     background: buildPostBackground(settings),
                     opacity: settings.backgroundIntensity / 100,
                 }}
-            />
+            >
+                {settings.backgroundShapes.length > 0 && <BackdropShapes shapes={settings.backgroundShapes} />}
+            </span>
         </span>
     </span>
 );

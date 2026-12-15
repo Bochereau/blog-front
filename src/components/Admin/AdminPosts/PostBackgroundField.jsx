@@ -2,7 +2,8 @@ import React from "react";
 import PropTypes from "prop-types";
 
 import PostBackdrop from "../../PostBackdrop";
-import { getPostBackground, POST_BACKGROUND_PRESETS } from "../../../utils/postBackground";
+import PostShapesField from "./PostShapesField";
+import { getPostBackground, POST_BACKGROUND_PRESETS, POST_BACKGROUND_SCENES } from "../../../utils/postBackground";
 
 const DEFAULT_COLOR = "#4a6fa5";
 const DEFAULT_COLOR_2 = "#1f2a44";
@@ -26,8 +27,14 @@ const DIRECTIONS = [
     { angle: 315, arrow: "↖", label: "Vers le haut à gauche" },
 ];
 
+const PRESET_GROUPS = [
+    ...STYLES.map(({ value, label }) => ({ label, presets: POST_BACKGROUND_PRESETS[value] })),
+    { label: "Scènes avec formes", presets: POST_BACKGROUND_SCENES },
+];
+
+// JSON : backgroundShapes est une liste
 const isSamePreset = (settings, preset) =>
-    Object.keys(preset).every((key) => settings[key] === preset[key]);
+    Object.keys(preset).every((key) => JSON.stringify(settings[key]) === JSON.stringify(preset[key]));
 
 // Fond de l'article : une couleur, ou un mélange de deux ou trois couleurs.
 // Une couleur vide = option désactivée.
@@ -68,10 +75,10 @@ const PostBackgroundField = ({ settings, onChange }) => {
         <div className="form-group post-background">
             <h3 className="form-group-title">🎨 Fond de l'article</h3>
 
-            {STYLES.map(({ value, label }) => (
-                <div key={value} className="post-background-presets" role="group" aria-label={`Ambiances : ${label}`}>
+            {PRESET_GROUPS.map(({ label, presets }) => (
+                <div key={label} className="post-background-presets" role="group" aria-label={`Ambiances : ${label}`}>
                     <span className="post-background-presets-title">{label}</span>
-                    {POST_BACKGROUND_PRESETS[value].map((preset) => {
+                    {presets.map((preset) => {
                         const isActive = isSamePreset(settings, preset.settings);
                         return (
                             <button
@@ -154,11 +161,7 @@ const PostBackgroundField = ({ settings, onChange }) => {
                 </div>
             )}
 
-            {backgroundColor && (
-                <div className="post-background-sample">
-                    <PostBackdrop settings={settings} />
-                </div>
-            )}
+            {backgroundColor && <PostShapesField settings={settings} onChange={onChange} />}
         </div>
     );
 };
