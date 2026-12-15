@@ -107,6 +107,12 @@
           transparent 0 34%,
           var(--page-slab) calc(34% + 1.5px) 66%,
           transparent calc(66% + 1.5px));
+  position: relative;
+
+  // Le fond coloré de l'article (z-index -1) passerait sous le fond de ce conteneur
+  &.has-backdrop {
+    background: none;
+  }
   
   &.preview-desktop-view {
     width: 100%;

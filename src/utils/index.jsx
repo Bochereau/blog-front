@@ -110,3 +110,50 @@ export function buildCommentTree(comments) {
 // utilisés quand aucun titre personnalisé n'est saisi dans l'admin.
 export const DEFAULT_CONTEXT_TITLE = "Un peu de contexte";
 export const DEFAULT_FIRST_CONTACT_TITLE = "Premier contact";
+
+// Fond coloré d'un article : couleur unie, ou dégradé si une seconde couleur est choisie.
+// Retourne "" sans couleur principale (l'article garde alors le fond du site).
+export const DEFAULT_BACKGROUND_ANGLE = 135;
+export const buildPostBackground = (color, color2, angle = DEFAULT_BACKGROUND_ANGLE) => {
+    if (!color) return "";
+    return color2 ? `linear-gradient(${angle}deg, ${color}, ${color2})` : color;
+};
+
+// Voile sombre posé sur le fond coloré en thème sombre : garder en phase avec
+// --backdrop-veil dans styles/_theme.scss.
+const DARK_VEIL = { rgb: [10, 10, 11], alpha: 0.45 };
+
+const hexToRgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const mixRgb = (a, b, ratio) => a.map((value, i) => value + (b[i] - value) * ratio);
+
+// Luminance relative (WCAG), de 0 (noir) à 1 (blanc)
+const luminance = (rgb) => {
+    const [r, g, b] = rgb.map((value) => {
+        const c = value / 255;
+        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+// Teinte du texte posé directement sur le fond coloré : "light" ou "dark", pour chaque thème.
+// Le texte défile devant le dégradé : on compare le pire contraste sur plusieurs points,
+// et on garde la teinte qui s'en sort le mieux.
+export const getPostTextTones = (color, color2) => {
+    if (!color) return null;
+
+    const start = hexToRgb(color);
+    const end = color2 ? hexToRgb(color2) : start;
+    const samples = [0.2, 0.5, 0.8].map((ratio) => mixRgb(start, end, ratio));
+
+    const pickTone = (colors) => {
+        const levels = colors.map(luminance);
+        const withWhite = 1.05 / (Math.max(...levels) + 0.05);
+        const withBlack = (Math.min(...levels) + 0.05) / 0.05;
+        return withWhite > withBlack ? "light" : "dark";
+    };
+
+    return {
+        light: pickTone(samples),
+        dark: pickTone(samples.map((rgb) => mixRgb(rgb, DARK_VEIL.rgb, DARK_VEIL.alpha))),
+    };
+};

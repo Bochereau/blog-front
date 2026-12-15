@@ -1,0 +1,28 @@
+// Fond coloré d'un article (bloc « Fond de l'article » de l'admin).
+// z-index -1 : au-dessus du fond du site, sous tout le contenu.
+
+.post-backdrop{
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    clip-path: inset(0);
+
+    // sticky plutôt que fixed : le dégradé prend la largeur du parent, donc l'aperçu
+    // tablette / mobile de l'admin le montre en entier
+    &__view{
+        position: sticky;
+        top: 0;
+        // lvh : évite un saut quand la barre d'adresse mobile se replie
+        height: 100vh;
+        height: 100lvh;
+
+        // Assombrit les couleurs en thème sombre (transparent en clair)
+        &::after{
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--backdrop-veil);
+        }
+    }
+}

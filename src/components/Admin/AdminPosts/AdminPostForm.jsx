@@ -5,9 +5,10 @@ import { TriangleAlert } from "lucide-react";
 import ReactQuill, { Quill } from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import ArticlePreview from "../AdminPreview";
+import PostBackgroundField from "./PostBackgroundField";
 import InteractiveStory from "../../InteractiveStory";
 import { getStoryIssues } from "../../InteractiveStory/storyChecks";
-import { buildCloudinaryVariant, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../../utils";
+import { buildCloudinaryVariant, DEFAULT_BACKGROUND_ANGLE, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../../utils";
 import "../style.scss";
 import "./style.scss";
 
@@ -64,6 +65,10 @@ const defaultForm = {
     mainImageSmall: "",
     mainImageMedium: "",
     mainImageLarge: "",
+    // fond coloré de l'article (facultatif) : couleur vide = fond du site
+    backgroundColor: "",
+    backgroundColor2: "",
+    backgroundAngle: DEFAULT_BACKGROUND_ANGLE,
     themes: [],
     isPublished: false,
     body: [{
@@ -591,6 +596,13 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
                         onChange={handleChange}
                     />
                 </div>
+
+                <PostBackgroundField
+                    color={form.backgroundColor}
+                    color2={form.backgroundColor2}
+                    angle={form.backgroundAngle}
+                    onChange={(changes) => setForm((prev) => ({ ...prev, ...changes }))}
+                />
 
                 <div className="form-group post-intro">
                     <h3 className="form-group-title">📝 Introduction</h3>

@@ -112,11 +112,14 @@ const ArticlePreview = ({form, togglePreview }) => {
             </div>
 
             {/* Utilisation du composant Post pour la prévisualisation */}
-            <div className={`preview-content-wrapper ${getViewModeClass()}`}>
+            <div className={`preview-content-wrapper ${getViewModeClass()} ${form.backgroundColor ? 'has-backdrop' : ''}`}>
                 <Post
                     title={form.title || "Titre de l'article"}
                     subtitle={form.subtitle || ''}
                     mainImage={form.mainImage}
+                    backgroundColor={form.backgroundColor}
+                    backgroundColor2={form.backgroundColor2}
+                    backgroundAngle={form.backgroundAngle}
                     publishedAt={form.createdAt}
                     author={form.author || "Auteur"}
                     introduction={form.introduction || "Votre introduction apparaîtra ici."}

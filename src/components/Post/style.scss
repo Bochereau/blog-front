@@ -13,6 +13,32 @@
         background-color: vars.$surface;
     }
 
+    // Article avec fond coloré : sous-titre, date et auteur sont posés dessus. Leur teinte,
+    // claire ou foncée, est choisie selon la couleur (getPostTextTones), pour chaque thème.
+    &--backdrop {
+        --tone-ink: #030303;
+        --tone-shadow: rgba(255, 255, 255, 0.6);
+
+        @media(max-width: 468px) {
+            background-color: transparent;
+        }
+
+        .post-subtitle {
+            color: var(--tone-ink);
+            text-shadow: 2px 2px 0px var(--tone-shadow);
+        }
+
+        .post-info {
+            color: var(--tone-ink);
+        }
+    }
+
+    [data-theme='light'] &--backdrop[data-tone-light='light'],
+    [data-theme='dark'] &--backdrop[data-tone-dark='light'] {
+        --tone-ink: #ffffff;
+        --tone-shadow: rgba(0, 0, 0, 0.5);
+    }
+
     &-header {
         width: 100%;
         text-align: center;

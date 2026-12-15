@@ -599,6 +599,77 @@
   }
 }
 
+// Fond coloré de l'article (PostBackgroundField)
+.post-background {
+  &-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: vars.$gutter*0.75 vars.$gutter*1.5;
+    min-height: 40px;
+  }
+
+  &-toggle,
+  &-color {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  &-toggle {
+    font-weight: bold;
+  }
+
+  // .post-background en préfixe : passe devant le style général des champs du formulaire
+  .post-background-toggle input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: none;
+  }
+
+  .post-background-color input {
+    width: 60px;
+    height: 36px;
+    margin: 0;
+    padding: 2px;
+    border: 1px solid vars.$line;
+    border-radius: 4px;
+    background: vars.$surface;
+    cursor: pointer;
+  }
+
+  &-directions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    button {
+      width: 36px;
+      height: 36px;
+      border: 1px solid vars.$line;
+      border-radius: 4px;
+      background: vars.$surface;
+      color: vars.$ink;
+      font-size: 1.1rem;
+      cursor: pointer;
+
+      &.is-active {
+        background: vars.$block;
+        color: vars.$on-block;
+      }
+    }
+  }
+
+  &-sample {
+    height: 90px;
+    margin-top: vars.$gutter;
+    border: 1px solid vars.$line;
+    border-radius: 4px;
+  }
+}
+
 .form-controls {
   display: flex;
   gap: 0.5rem;

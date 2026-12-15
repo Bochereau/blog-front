@@ -2,10 +2,11 @@ import React, { useState, useEffect } from "react";
 import parse, { domToReact } from 'html-react-parser';
 import classNames from "classnames";
 
-import { reverseDate, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../utils";
+import { reverseDate, buildPostBackground, getPostTextTones, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../utils";
 import enluminureCorner from "../../assets/image/enluminure_corner.png";
 import './style.scss';
 
+import PostBackdrop from "../PostBackdrop";
 import InteractiveStoryPlayer from "../InteractiveStory/InteractiveStoryPlayer";
 
 const Post = ({
@@ -15,6 +16,9 @@ const Post = ({
   mainImageSmall,
   mainImageMedium,
   mainImageLarge,
+  backgroundColor,
+  backgroundColor2,
+  backgroundAngle,
   publishedAt,
   author,
   introduction,
@@ -26,6 +30,9 @@ const Post = ({
   conclusion,
   themes
 }) => {
+  const background = buildPostBackground(backgroundColor, backgroundColor2, backgroundAngle);
+  const textTones = getPostTextTones(backgroundColor, backgroundColor2);
+
   const [isModalOpen, setModalOpen] = useState(false);
   const [modalImages, setModalImages] = useState([]);
   const [modalCaptions, setModalCaptions] = useState([]);
@@ -168,7 +175,12 @@ const Post = ({
   };
 
   return (
-    <article className="post">
+    <article
+      className={classNames("post", { "post--backdrop": background })}
+      data-tone-light={textTones?.light}
+      data-tone-dark={textTones?.dark}
+    >
+      {background && <PostBackdrop background={background} />}
       <div className="reading-progress-container">
         <div className="reading-progress-bar" id="reading-progress" />
       </div>      
