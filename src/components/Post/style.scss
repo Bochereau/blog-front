@@ -18,18 +18,6 @@
     .post-content-outro::first-letter {
         background: none;
     }
-
-    // Avec des formes, le voile couvre aussi le sous-titre, la date et l'auteur :
-    // une forme peut passer derrière eux, quelle que soit sa couleur
-    &.post--shapes {
-        --tone-ink: #{vars.$ink};
-        --tone-shadow: transparent;
-        background-color: var(--surface-veil);
-
-        .post-content {
-            background: none;
-        }
-    }
 }
 
 .post {
@@ -50,12 +38,6 @@
         --tone-ink: #030303;
         --tone-shadow: rgba(255, 255, 255, 0.6);
 
-        // :where : ne pèse pas plus que .post--backdrop, le voile sur téléphone garde la main
-        &:where([data-theme='light'] [data-tone-light='light'], [data-theme='dark'] [data-tone-dark='light']) {
-            --tone-ink: #ffffff;
-            --tone-shadow: rgba(0, 0, 0, 0.5);
-        }
-
         @media(max-width: 468px) {
             background-color: transparent;
             @include see-through-text;
@@ -74,6 +56,12 @@
         .post-info {
             color: var(--tone-ink);
         }
+    }
+
+    [data-theme='light'] &--backdrop[data-tone-light='light'],
+    [data-theme='dark'] &--backdrop[data-tone-dark='light'] {
+        --tone-ink: #ffffff;
+        --tone-shadow: rgba(0, 0, 0, 0.5);
     }
 
     &-header {

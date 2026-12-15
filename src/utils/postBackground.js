@@ -203,8 +203,7 @@ export const POST_BACKGROUND_PRESETS = {
     ]),
 };
 
-// Scènes prêtes à l'emploi : une ambiance et ses formes. Celles du milieu sont cachées par le
-// texte sur ordinateur, mais ce sont elles qu'on voit sur téléphone.
+// Scènes prêtes à l'emploi : une ambiance et ses formes.
 const scene = (name, colors, backgroundShapes) => {
     const [{ settings }] = presets("linear", [[name, ...colors]]);
     return { name, settings: { ...settings, backgroundShapes } };
@@ -226,7 +225,6 @@ export const POST_BACKGROUND_SCENES = [
         shape("circle", "#fff6dc", 20, 24, 18),
         shape("triangle", "#8ba3b8", 80, 66, 80, 130),
         shape("triangle", "#6c879f", 12, 72, 70, 140),
-        shape("triangle", "#6c879f", 46, 74, 56, 110),
         shape("triangle", "#3f5871", 94, 82, 60, 150),
         shape("triangle", "#2f4357", 2, 88, 50, 160),
     ]),
@@ -242,16 +240,11 @@ export const POST_BACKGROUND_SCENES = [
         shape("rectangle", "#32173d", 15, 86, 50, 26),
         shape("rectangle", "#4d2350", 86, 76, 70, 26),
         shape("rectangle", "#32173d", 95, 84, 60, 36),
-        shape("rectangle", "#4d2350", 43, 82, 60, 22),
-        shape("rectangle", "#4d2350", 59, 78, 60, 20),
-        shape("rectangle", "#32173d", 51, 88, 60, 24),
     ]),
     scene("Arches", ["#f4e4cf", "#dfa98c", "", 180, 55], [
         shape("arch", "#c8694f", 8, 68, 80, 60),
         shape("arch", "#7c3a3a", 8, 78, 60, 52),
         shape("arch", "#c8694f", 92, 68, 80, 60),
         shape("arch", "#7c3a3a", 92, 78, 60, 52),
-        shape("arch", "#c8694f", 50, 79, 66, 56),
-        shape("arch", "#7c3a3a", 50, 86, 50, 50),
     ]),
 ];
