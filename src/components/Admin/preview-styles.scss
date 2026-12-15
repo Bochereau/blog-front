@@ -110,8 +110,13 @@
   position: relative;
 
   // Le fond coloré de l'article (z-index -1) passerait sous le fond de ce conteneur
+  // et laisse voir la page sous les couleurs quand leur intensité est réduite
   &.has-backdrop {
     background: none;
+
+    .post-backdrop__view {
+      background: var(--page);
+    }
   }
   
   &.preview-desktop-view {

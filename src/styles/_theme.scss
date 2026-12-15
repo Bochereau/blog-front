@@ -38,7 +38,7 @@
     --title-alt-fg: var(--ink);
 
     // Fond coloré des articles (PostBackdrop) : voile posé par-dessus.
-    // La valeur sombre sert aussi au choix de la couleur du texte (DARK_VEIL dans utils).
+    // La valeur sombre sert aussi au choix de la couleur du texte (utils/postBackground.js, comme --page).
     --backdrop-veil: transparent;
 }
 

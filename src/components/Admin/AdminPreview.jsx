@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import Post from "../Post";
 import "./preview-styles.scss";
+import { getPostBackground } from "../../utils/postBackground";
 
 const ArticlePreview = ({form, togglePreview }) => {
     const [viewMode, setViewMode] = useState('desktop');
@@ -117,9 +118,7 @@ const ArticlePreview = ({form, togglePreview }) => {
                     title={form.title || "Titre de l'article"}
                     subtitle={form.subtitle || ''}
                     mainImage={form.mainImage}
-                    backgroundColor={form.backgroundColor}
-                    backgroundColor2={form.backgroundColor2}
-                    backgroundAngle={form.backgroundAngle}
+                    {...getPostBackground(form)}
                     publishedAt={form.createdAt}
                     author={form.author || "Auteur"}
                     introduction={form.introduction || "Votre introduction apparaîtra ici."}

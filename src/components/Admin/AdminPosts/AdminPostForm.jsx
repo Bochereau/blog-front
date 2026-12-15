@@ -8,7 +8,8 @@ import ArticlePreview from "../AdminPreview";
 import PostBackgroundField from "./PostBackgroundField";
 import InteractiveStory from "../../InteractiveStory";
 import { getStoryIssues } from "../../InteractiveStory/storyChecks";
-import { buildCloudinaryVariant, DEFAULT_BACKGROUND_ANGLE, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../../utils";
+import { buildCloudinaryVariant, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../../utils";
+import { getPostBackground, POST_BACKGROUND_DEFAULTS } from "../../../utils/postBackground";
 import "../style.scss";
 import "./style.scss";
 
@@ -66,9 +67,7 @@ const defaultForm = {
     mainImageMedium: "",
     mainImageLarge: "",
     // fond coloré de l'article (facultatif) : couleur vide = fond du site
-    backgroundColor: "",
-    backgroundColor2: "",
-    backgroundAngle: DEFAULT_BACKGROUND_ANGLE,
+    ...POST_BACKGROUND_DEFAULTS,
     themes: [],
     isPublished: false,
     body: [{
@@ -598,9 +597,7 @@ const AdminPostForm = ({ initialData = null, onSubmit, mode = "create" }) => {
                 </div>
 
                 <PostBackgroundField
-                    color={form.backgroundColor}
-                    color2={form.backgroundColor2}
-                    angle={form.backgroundAngle}
+                    settings={getPostBackground(form)}
                     onChange={(changes) => setForm((prev) => ({ ...prev, ...changes }))}
                 />
 

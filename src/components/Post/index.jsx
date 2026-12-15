@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import parse, { domToReact } from 'html-react-parser';
 import classNames from "classnames";
 
-import { reverseDate, buildPostBackground, getPostTextTones, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../utils";
+import { reverseDate, DEFAULT_CONTEXT_TITLE, DEFAULT_FIRST_CONTACT_TITLE } from "../../utils";
+import { getPostBackground, getPostTextTones } from "../../utils/postBackground";
 import enluminureCorner from "../../assets/image/enluminure_corner.png";
 import './style.scss';
 
@@ -16,9 +17,6 @@ const Post = ({
   mainImageSmall,
   mainImageMedium,
   mainImageLarge,
-  backgroundColor,
-  backgroundColor2,
-  backgroundAngle,
   publishedAt,
   author,
   introduction,
@@ -28,10 +26,12 @@ const Post = ({
   firstContact,
   firstContactTitle,
   conclusion,
-  themes
+  themes,
+  ...post
 }) => {
-  const background = buildPostBackground(backgroundColor, backgroundColor2, backgroundAngle);
-  const textTones = getPostTextTones(backgroundColor, backgroundColor2);
+  const background = getPostBackground(post);
+  const hasBackground = Boolean(background.backgroundColor);
+  const textTones = getPostTextTones(background);
 
   const [isModalOpen, setModalOpen] = useState(false);
   const [modalImages, setModalImages] = useState([]);
@@ -176,11 +176,11 @@ const Post = ({
 
   return (
     <article
-      className={classNames("post", { "post--backdrop": background })}
+      className={classNames("post", { "post--backdrop": hasBackground })}
       data-tone-light={textTones?.light}
       data-tone-dark={textTones?.dark}
     >
-      {background && <PostBackdrop background={background} />}
+      {hasBackground && <PostBackdrop settings={background} />}
       <div className="reading-progress-container">
         <div className="reading-progress-bar" id="reading-progress" />
       </div>      
