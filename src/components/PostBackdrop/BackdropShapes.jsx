@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useId } from "react";
 import PropTypes from "prop-types";
 
 // Cadre de composition : les positions (en %) et les tailles (en % de la hauteur) s'y rapportent
@@ -50,25 +50,47 @@ const getAlignment = (shapes) => {
     return center > 65 ? "xMaxYMid" : "xMidYMid";
 };
 
-const BackdropShapes = ({ shapes }) => (
-    <svg
-        className="post-backdrop__shapes"
-        viewBox={`0 0 ${FRAME_WIDTH} ${FRAME_HEIGHT}`}
-        preserveAspectRatio={`${getAlignment(shapes)} slice`}
-    >
-        {shapes.map(({ type, color, x, y, size, width, rotation, opacity }, index) => (
-            <g
-                key={index}
-                transform={`translate(${(x * FRAME_WIDTH) / 100} ${(y * FRAME_HEIGHT) / 100}) rotate(${rotation}) scale(${(size * width) / 10000} ${size / 100})`}
-                fill={color}
-                color={color}
-                opacity={opacity / 100}
-            >
-                {SHAPE_TYPES[type]?.drawing}
-            </g>
-        ))}
-    </svg>
-);
+// Le flou (0 à 100) se mesure sur le cadre et non sur la forme : il reste régulier sur une forme étirée.
+// La marge autour du cadre laisse le flou maximal s'étaler sans être coupé.
+const BLUR_RATIO = 0.2;
+const BLUR_MARGIN = 60;
+
+const BackdropShapes = ({ shapes }) => {
+    const filterId = `shape-blur-${useId().replace(/:/g, "")}`;
+
+    return (
+        <svg
+            className="post-backdrop__shapes"
+            viewBox={`0 0 ${FRAME_WIDTH} ${FRAME_HEIGHT}`}
+            preserveAspectRatio={`${getAlignment(shapes)} slice`}
+        >
+            {shapes.map(({ type, color, x, y, size, width, rotation, opacity, blur = 0 }, index) => (
+                <g key={index} opacity={opacity / 100} filter={blur > 0 ? `url(#${filterId}-${index})` : undefined}>
+                    {blur > 0 && (
+                        <filter
+                            id={`${filterId}-${index}`}
+                            filterUnits="userSpaceOnUse"
+                            x={-BLUR_MARGIN}
+                            y={-BLUR_MARGIN}
+                            width={FRAME_WIDTH + 2 * BLUR_MARGIN}
+                            height={FRAME_HEIGHT + 2 * BLUR_MARGIN}
+                            colorInterpolationFilters="sRGB"
+                        >
+                            <feGaussianBlur stdDeviation={blur * BLUR_RATIO} />
+                        </filter>
+                    )}
+                    <g
+                        transform={`translate(${(x * FRAME_WIDTH) / 100} ${(y * FRAME_HEIGHT) / 100}) rotate(${rotation}) scale(${(size * width) / 10000} ${size / 100})`}
+                        fill={color}
+                        color={color}
+                    >
+                        {SHAPE_TYPES[type]?.drawing}
+                    </g>
+                </g>
+            ))}
+        </svg>
+    );
+};
 
 BackdropShapes.propTypes = {
     // Voir backgroundShapes dans utils/postBackground.js

@@ -7,7 +7,7 @@
 // - backgroundGrain : texture légère par-dessus les couleurs
 // - backgroundShapes : formes posées sur les couleurs, de l'arrière vers l'avant, chacune avec
 //   type (SHAPE_TYPES), color, x et y en % du cadre, size en % de sa hauteur, width en % de size,
-//   rotation en degrés et opacity en %. Elles ne comptent pas dans la teinte du texte.
+//   rotation en degrés, opacity en % et blur (flou) en %, absent des anciennes formes. Elles ne comptent pas dans la teinte du texte.
 export const POST_BACKGROUND_DEFAULTS = {
     backgroundColor: "",
     backgroundColor2: "",

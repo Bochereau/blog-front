@@ -6,13 +6,14 @@ import PostBackdrop from "../../PostBackdrop";
 import { SHAPE_TYPES } from "../../PostBackdrop/BackdropShapes";
 import { MAX_SHAPES } from "../../../utils/postBackground";
 
-const NEW_SHAPE = { color: "#ffffff", x: 50, y: 50, size: 40, width: 100, rotation: 0, opacity: 100 };
+const NEW_SHAPE = { color: "#ffffff", x: 50, y: 50, size: 40, width: 100, rotation: 0, opacity: 100, blur: 0 };
 
 const RANGES = [
     { key: "size", label: "Taille", min: 5, max: 200, step: 1, unit: "%" },
     { key: "width", label: "Largeur", min: 5, max: 400, step: 5, unit: "%" },
     { key: "rotation", label: "Rotation", min: -180, max: 180, step: 5, unit: "°" },
-    { key: "opacity", label: "Opacité", min: 5, max: 100, step: 5, unit: "%" },
+    { key: "opacity", label: "Opacité", min: 5, max: 100, step: 1, unit: "%" },
+    { key: "blur", label: "Flou", min: 0, max: 100, step: 1, unit: "%" },
 ];
 
 const ARROW_MOVES = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
@@ -130,10 +131,10 @@ const PostShapesField = ({ settings, onChange }) => {
                                     min={min}
                                     max={max}
                                     step={step}
-                                    value={current[key]}
+                                    value={current[key] ?? 0}
                                     onChange={(e) => updateShape(selected, { [key]: Number(e.target.value) })}
                                 />
-                                <output>{current[key]} {unit}</output>
+                                <output>{current[key] ?? 0} {unit}</output>
                             </label>
                         ))}
                         <div className="post-background-styles">
