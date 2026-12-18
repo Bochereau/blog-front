@@ -43,11 +43,6 @@ $tint-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' w
         @media(max-width: 468px){
             display: none;
         }
-
-        // L'aperçu mobile de l'admin ne déclenche pas les media queries
-        .preview-mobile-view &{
-            display: none;
-        }
     }
 
     &__colors{

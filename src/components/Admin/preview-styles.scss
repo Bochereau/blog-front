@@ -1,5 +1,4 @@
 @use '../../styles/vars';
-@use 'sass:color';
 
 .post-preview-container {
   position: fixed;
@@ -9,7 +8,9 @@
   bottom: 0;
   z-index: 1000;
   background-color: vars.$surface-2;
-  overflow-y: auto;
+  color: vars.$ink;
+  // L'article défile dans l'iframe : le conteneur, lui, ne défile pas
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -21,9 +22,7 @@
   padding: 1rem;
   background-color: vars.$surface-2;
   border-bottom: 1px solid vars.$line;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+  flex: none;
   flex-wrap: wrap;
   gap: 10px;
 }
@@ -41,23 +40,29 @@
 }
 
 .device-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   background: none;
+  color: vars.$ink;
   border: 1px solid vars.$line;
   border-radius: 4px;
-  padding: 0.5rem;
+  padding: 0.45rem 0.7rem;
   cursor: pointer;
-  font-size: 1.2rem;
-  transition: all 0.2s ease;
-  
+  font: inherit;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
   &:hover {
-    background-color: vars.$surface-2;
-    border-color: #aaa;
+    background-color: vars.$surface;
+    border-color: vars.$muted;
   }
-  
+
+  // Inversé : noir sur clair, clair sur sombre
   &.active {
-    background-color: vars.$block;
-    border-color: vars.$block;
-    color: vars.$background-primary;
+    background-color: vars.$ink;
+    border-color: vars.$ink;
+    color: vars.$surface;
   }
 }
 
@@ -84,86 +89,83 @@
 }
 
 .close-preview-btn {
-  background-color: vars.$block;
-  color: vars.$background-primary;
-  border: none;
+  background-color: vars.$ink;
+  color: vars.$surface;
+  border: 1px solid vars.$ink;
   padding: 0.5rem 1rem;
   border-radius: 4px;
   cursor: pointer;
   font-weight: bold;
-  transition: background-color 0.2s ease;
-  
+  transition: opacity 0.2s ease;
+
   &:hover {
-    background-color: color.adjust(vars.$background-secondary,  $lightness: -10%);
+    opacity: 0.85;
   }
 }
 
-// Conteneur du contenu avec les différents modes d'affichage
-.preview-content-wrapper {
-  margin: 0 auto;
-  // Même fond que le site public, sans le grain (voir Blog/style.scss)
-  background-color: var(--page);
-  background-image: linear-gradient(160deg,
-          transparent 0 34%,
-          var(--page-slab) calc(34% + 1.5px) 66%,
-          transparent calc(66% + 1.5px));
-  position: relative;
+// Scène qui reçoit l'iframe, à la largeur de l'appareil choisi
+.preview-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: auto;
 
-  // Le fond coloré de l'article (z-index -1) passerait sous le fond de ce conteneur
-  // et laisse voir la page sous les couleurs quand leur intensité est réduite
-  &.has-backdrop {
-    background: none;
-
-    .post-backdrop__view {
-      background: var(--page);
-    }
-  }
-  
-  &.preview-desktop-view {
-    width: 100%;
-  }
-  
-  &.preview-tablet-view {
-    width: 768px;
-    border: 5px solid vars.$ink;
-  }
-  
+  &.preview-tablet-view,
   &.preview-mobile-view {
-    width: 375px;
-    border: 5px solid vars.$ink;
+    padding: 1rem;
   }
 }
 
-// Styles responsifs pour les petits écrans
+// Étirée sur la hauteur de la scène, centrée par ses marges (reste atteignable
+// au défilement quand la fenêtre est plus étroite que l'appareil)
+.preview-device {
+  display: block;
+  flex: none;
+  width: 100%;
+  margin: 0 auto;
+  border: none;
+  background-color: var(--page);
+
+  // Largeurs CSS courantes ; le cadre est en dehors, l'iframe garde la largeur exacte
+  .preview-tablet-view &,
+  .preview-mobile-view & {
+    box-sizing: content-box;
+    border: 6px solid vars.$ink;
+    border-radius: 18px;
+  }
+
+  .preview-tablet-view & {
+    width: 768px;
+  }
+
+  .preview-mobile-view & {
+    width: 375px;
+  }
+}
+
+// Dans l'iframe : pas de menu au-dessus, la barre de lecture (calée sous le menu)
+// ferait un trait sous le haut de l'aperçu
+.preview-frame .reading-progress-container {
+  display: none;
+}
+
+// Dans l'iframe, pas de menu au-dessus : l'image d'en-tête laisse juste la place du
+// bandeau du titre (80 px, moins ses 3 px de chevauchement), qui touche ainsi le bas
+// de l'écran. Sur téléphone, l'image garde sa hauteur fixe.
+@media (min-width: 427px) {
+  .preview-frame .post-header-img {
+    height: calc(100vh - 77px);
+  }
+}
+
+// Petits écrans : l'en-tête passe sur plusieurs lignes
 @media (max-width: 992px) {
   .preview-header {
-    flex-direction: column;
-    align-items: flex-start;
-    
-    h2, .preview-device-selector, .preview-status, .close-preview-btn {
-      margin-bottom: 0.5rem;
-    }
+    justify-content: flex-start;
   }
-  
-  .preview-content-wrapper {
-    &.preview-tablet-view,
-    &.preview-mobile-view {
-      width: 100%;
-      max-width: 90%;
-    }
-  }
-}
 
-@media (max-width: 576px) {
-  .preview-content-wrapper {
-    width: 100% !important;
-    max-width: 95% !important;
-    margin: 1rem auto;
-  }
-  
-  .preview-device-selector {
-    width: 100%;
-    justify-content: space-between;
+  .device-btn span {
+    display: none;
   }
 }
 

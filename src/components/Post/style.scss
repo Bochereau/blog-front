@@ -43,11 +43,6 @@
             @include see-through-text;
         }
 
-        // L'aperçu mobile de l'admin ne déclenche pas les media queries
-        .preview-mobile-view & {
-            @include see-through-text;
-        }
-
         .post-subtitle {
             color: var(--tone-ink);
             text-shadow: 2px 2px 0px var(--tone-shadow);

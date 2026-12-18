@@ -1,13 +1,35 @@
 import React, { useState } from "react";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
+import { Monitor, Tablet, Smartphone, Sun, Moon } from "lucide-react";
 import Post from "../Post";
+import PreviewFrame from "./PreviewFrame";
 import "./preview-styles.scss";
 import { getPostBackground } from "../../utils/postBackground";
+import { changeColor } from "../../actions";
+
+const DEVICES = [
+    { mode: 'desktop', label: 'Ordinateur', Icon: Monitor },
+    { mode: 'tablet', label: 'Tablette', Icon: Tablet },
+    { mode: 'mobile', label: 'Téléphone', Icon: Smartphone },
+];
 
 const ArticlePreview = ({form, togglePreview }) => {
     const [viewMode, setViewMode] = useState('desktop');
 
     const themes = useSelector((state) => state.themes);
+    const light = useSelector((state) => state.lightTheme);
+    const dispatch = useDispatch();
+
+    // Même bascule que le bouton du menu : le choix vaut pour tout le site
+    const toggleTheme = () => {
+        const nextLight = !light;
+        try {
+            localStorage.setItem("theme", nextLight ? "light" : "dark");
+        } catch (e) {
+            // stockage indisponible : le choix vaut pour la session en cours
+        }
+        dispatch(changeColor(nextLight));
+    };
 
     const postThemes = themes.filter(theme =>
         form.themes?.includes(theme._id)
@@ -78,26 +100,27 @@ const ArticlePreview = ({form, togglePreview }) => {
                 <h2>Prévisualisation</h2>
 
                 <div className="preview-device-selector">
+                    {DEVICES.map(({ mode, label, Icon }) => (
+                        <button
+                            key={mode}
+                            type="button"
+                            className={`device-btn ${viewMode === mode ? 'active' : ''}`}
+                            onClick={() => setViewMode(mode)}
+                            title={`Vue ${label.toLowerCase()}`}
+                            aria-pressed={viewMode === mode}
+                        >
+                            <Icon size={18} aria-hidden="true" />
+                            <span>{label}</span>
+                        </button>
+                    ))}
                     <button
-                        className={`device-btn ${viewMode === 'desktop' ? 'active' : ''}`}
-                        onClick={() => setViewMode('desktop')}
-                        title="Vue ordinateur"
+                        type="button"
+                        className="device-btn"
+                        onClick={toggleTheme}
+                        title={light ? "Mode sombre" : "Mode clair"}
+                        aria-label={light ? "Activer le mode sombre" : "Activer le mode clair"}
                     >
-                        💻
-                    </button>
-                    <button
-                        className={`device-btn ${viewMode === 'tablet' ? 'active' : ''}`}
-                        onClick={() => setViewMode('tablet')}
-                        title="Vue tablette"
-                    >
-                        📱
-                    </button>
-                    <button
-                        className={`device-btn ${viewMode === 'mobile' ? 'active' : ''}`}
-                        onClick={() => setViewMode('mobile')}
-                        title="Vue smartphone"
-                    >
-                        📱
+                        {light ? <Moon size={18} aria-hidden="true" /> : <Sun size={18} aria-hidden="true" />}
                     </button>
                 </div>
 
@@ -112,24 +135,37 @@ const ArticlePreview = ({form, togglePreview }) => {
                 </button>
             </div>
 
-            {/* Utilisation du composant Post pour la prévisualisation */}
-            <div className={`preview-content-wrapper ${getViewModeClass()} ${form.backgroundColor ? 'has-backdrop' : ''}`}>
-                <Post
-                    title={form.title || "Titre de l'article"}
-                    subtitle={form.subtitle || ''}
-                    mainImage={form.mainImage}
-                    {...getPostBackground(form)}
-                    publishedAt={form.createdAt}
-                    author={form.author || "Auteur"}
-                    introduction={form.introduction || "Votre introduction apparaîtra ici."}
-                    context={form.context}
-                    contextTitle={form.contextTitle}
-                    body={adaptedBody}
-                    firstContact={form.firstContact}
-                    firstContactTitle={form.firstContactTitle}
-                    conclusion={form.conclusion || "Votre conclusion apparaîtra ici."}
-                    themes={postThemes}
-                />
+            {/* L'article est rendu dans une iframe à la largeur de l'appareil, dans la même
+                structure que la page publique (sans le menu) */}
+            <div className={`preview-stage ${getViewModeClass()}`}>
+                <PreviewFrame
+                    className="preview-device"
+                    title="Prévisualisation de l'article"
+                    theme={light ? 'light' : 'dark'}
+                >
+                    <main className="wrapper">
+                        <div className="page">
+                            <div className="article">
+                                <Post
+                                    title={form.title || "Titre de l'article"}
+                                    subtitle={form.subtitle || ''}
+                                    mainImage={form.mainImage}
+                                    {...getPostBackground(form)}
+                                    publishedAt={form.createdAt}
+                                    author={form.author || "Auteur"}
+                                    introduction={form.introduction || "Votre introduction apparaîtra ici."}
+                                    context={form.context}
+                                    contextTitle={form.contextTitle}
+                                    body={adaptedBody}
+                                    firstContact={form.firstContact}
+                                    firstContactTitle={form.firstContactTitle}
+                                    conclusion={form.conclusion || "Votre conclusion apparaîtra ici."}
+                                    themes={postThemes}
+                                />
+                            </div>
+                        </div>
+                    </main>
+                </PreviewFrame>
             </div>
         </div>
     );
