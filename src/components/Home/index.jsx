@@ -16,20 +16,15 @@ const Home = () => {
   return (
     <div className="home-posts">
       <ul className="home-posts-list">
-        {loading && (
-          <div className="home-loading">
-            <div className="home-loading-box">
-              <span className="home-loading-box-title"></span>
-              <span className="home-loading-box-subtitle"></span>
-              <span className="home-loading-box-button"></span>
-            </div>
-            <div className="home-loading-box">
-              <span className="home-loading-box-title"></span>
-              <span className="home-loading-box-subtitle"></span>
-              <span className="home-loading-box-button"></span>
-            </div>
-          </div>
-        )}
+        {/* Placeholders : mêmes éléments de liste que les cartes, donc mêmes
+            marges, bordure et ombre */}
+        {loading && [0, 1].map((index) => (
+          <li key={index} className="card home-loading-box" aria-hidden="true">
+            <span className="home-loading-box-title"></span>
+            <span className="home-loading-box-subtitle"></span>
+            <span className="home-loading-box-button"></span>
+          </li>
+        ))}
         {!loading &&
           publishedPosts.map((post, index) => (
             <Card

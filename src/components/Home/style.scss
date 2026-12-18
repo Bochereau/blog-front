@@ -112,18 +112,13 @@
     }
 
     &-loading {
-        min-height: 80vh;
-
+        // Porte aussi la classe .card (bordure, ombre, coins) : hauteur de l'image
+        // de la carte, bordure en plus comme autour de l'image
         &-box {
-            width: 100%;
+            box-sizing: content-box;
             height: 500px;
-            margin: 32px 0;
-            position: relative;
             overflow: hidden;
-            border-radius: 8px;
             background-color: vars.$block;
-            display: flex;
-            justify-content: center;
             @media(max-width: 426px) {
                 height: 350px;
             }
