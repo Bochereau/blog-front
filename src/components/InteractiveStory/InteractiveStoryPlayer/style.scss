@@ -9,14 +9,15 @@
     background: vars.$surface;
     font-family: 'Inter', sans-serif;
     line-height: 1.5;
-    border: 8px solid vars.$block;
+    // Cadre et étiquette : noirs en clair, clairs en sombre (comme les titres de section)
+    border: 8px solid vars.$title-bg;
     border-radius: 12px;
 
     // État vide
     &--empty {
         padding: vars.$gutter*2;
-        border: 1px solid var(--story-line);
-        color: var(--story-muted);
+        border: 1px solid vars.$line;
+        color: vars.$muted;
         text-align: center;
         font-style: italic;
     }
@@ -25,8 +26,8 @@
     &__header {
         display: inline-block;
         padding: vars.$gutter*0.1 vars.$gutter*0.9;
-        background: vars.$block;
-        color: vars.$on-block;
+        background: vars.$title-bg;
+        color: vars.$title-fg;
         font-family: 'VT323', sans-serif;
         font-weight: bold;
         letter-spacing: 2px;
@@ -168,6 +169,10 @@
             font-size: vars.$gutter;
             box-shadow: 2px 2px 0 #ccc;
             transform: rotate(-1deg);
+
+            [data-theme='dark'] & {
+                box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.5);
+            }
         }
     }
 
@@ -178,7 +183,6 @@
         gap: vars.$gutter*0.5;
         margin-top: vars.$gutter;
         padding: vars.$gutter*0.75 0;
-        background: vars.$surface-2;
         border-top: 3px solid vars.$ink;
 
         h5 {
